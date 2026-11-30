@@ -1,0 +1,18 @@
+name: NineTwoFiveBasics
+version: '${version}'
+main: dev.ninetwofive.basics.BasicsPlugin
+api-version: '1.21.11'
+description: Lightweight essentials for ClaimMe servers. Economy lives in NineTwoFiveBanking.
+authors: [NineTwoFiveDev]
+load: POSTWORLD
+dependencies:
+  server:
+    LuckPerms:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    NineTwoFiveBanking:
+      load: BEFORE
+      required: false

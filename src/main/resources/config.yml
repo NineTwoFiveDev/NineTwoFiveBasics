@@ -1,0 +1,26 @@
+# NineTwoFiveBasics configuration.
+# A module set to false registers no commands, listeners or tasks, so it costs nothing at runtime.
+modules:
+  spawn: true
+  homes: true
+  warps: true
+  tpa: true
+  back: true
+  messaging: true
+  chat: true
+  admin: true
+  moderation: true
+  kits: true
+
+storage:
+  # sqlite (file in the plugin folder) or mysql
+  type: sqlite
+  mysql:
+    host: localhost
+    port: 3306
+    database: basics
+    username: root
+    password: ''
+    pool-size: 4
+  # How often dirty player data is flushed in the background, in seconds.
+  autosave-seconds: 60
