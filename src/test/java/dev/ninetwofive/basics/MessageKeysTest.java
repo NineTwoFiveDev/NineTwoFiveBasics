@@ -18,7 +18,7 @@ import org.junit.jupiter.api.Test;
 /** Every message key the code sends must exist in the bundled messages.yml. */
 class MessageKeysTest {
 
-    private static final Pattern SEND = Pattern.compile("(?:send|get)\\([^\"()]*?\"([a-z-]+\\.[a-z-]+)\"");
+    private static final Pattern SEND = Pattern.compile("(?:send|get|lore)\\([^\"()]*?\"([a-z-]+\\.[a-z-]+)\"");
     private static final Pattern TERNARY = Pattern.compile("\\? \"([a-z-]+\\.[a-z-]+)\" : \"([a-z-]+\\.[a-z-]+)\"");
 
     @Test
@@ -47,7 +47,7 @@ class MessageKeysTest {
         used.removeIf(k -> k.startsWith("basics."));
         Set<String> missing = new TreeSet<>();
         for (String key : used) {
-            if (!yml.isString(key)) {
+            if (!yml.isString(key) && !yml.isList(key)) {
                 missing.add(key);
             }
         }

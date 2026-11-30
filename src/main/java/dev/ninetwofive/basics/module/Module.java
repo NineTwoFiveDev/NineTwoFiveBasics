@@ -14,6 +14,10 @@ public interface Module {
     /** Registers listeners, commands and tasks. Called once at startup, on the main thread. */
     void enable();
 
+    /** Re-reads this module's own files after /basics reload or an import. */
+    default void reload() {
+    }
+
     /** Releases anything {@link #enable()} acquired. */
     default void disable() {
     }

@@ -33,6 +33,23 @@ public final class Schema {
                     + "uuid CHAR(36) NOT NULL, ignored CHAR(36) NOT NULL, PRIMARY KEY (uuid, ignored))");
             s.execute("CREATE TABLE IF NOT EXISTS basics_kit_usage ("
                     + "uuid CHAR(36) NOT NULL, kit VARCHAR(32) NOT NULL, used_at BIGINT NOT NULL, PRIMARY KEY (uuid, kit))");
+            String id = sqlite ? "id INTEGER PRIMARY KEY AUTOINCREMENT" : "id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY";
+            s.execute("CREATE TABLE IF NOT EXISTS basics_history (" + id + ", "
+                    + "uuid CHAR(36) NOT NULL, name VARCHAR(16) NOT NULL, kind VARCHAR(16) NOT NULL, reason VARCHAR(255), "
+                    + "actor VARCHAR(36) NOT NULL, created BIGINT NOT NULL, expires BIGINT NOT NULL DEFAULT 0"
+                    + (sqlite ? ")" : ", INDEX idx_basics_history_uuid (uuid))"));
+            if (sqlite) {
+                s.execute("CREATE INDEX IF NOT EXISTS idx_basics_history_uuid ON basics_history (uuid)");
+            }
+            s.execute("CREATE TABLE IF NOT EXISTS basics_claim_warps ("
+                    + "owner CHAR(36) NOT NULL, name VARCHAR(32) NOT NULL, claim_id CHAR(36) NOT NULL, "
+                    + "world VARCHAR(64) NOT NULL, x DOUBLE NOT NULL, y DOUBLE NOT NULL, z DOUBLE NOT NULL, "
+                    + "yaw FLOAT NOT NULL, pitch FLOAT NOT NULL, is_public TINYINT NOT NULL DEFAULT 1, PRIMARY KEY (owner, name))");
+            s.execute("CREATE TABLE IF NOT EXISTS basics_playtime ("
+                    + "uuid CHAR(36) NOT NULL PRIMARY KEY, total_seconds BIGINT NOT NULL DEFAULT 0, "
+                    + "active_seconds BIGINT NOT NULL DEFAULT 0)");
+            s.execute("CREATE TABLE IF NOT EXISTS basics_playtime_rewards ("
+                    + "uuid CHAR(36) NOT NULL, reward VARCHAR(32) NOT NULL, times BIGINT NOT NULL, PRIMARY KEY (uuid, reward))");
         }
     }
 }

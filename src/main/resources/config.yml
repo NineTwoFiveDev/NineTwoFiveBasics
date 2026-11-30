@@ -13,6 +13,10 @@ modules:
   admin: true
   moderation: true
   kits: true
+  afk: true
+  playtime: true
+  staff: true
+  discord: true
 
 storage:
   # sqlite (data.db in this folder) or mysql. Every query runs off the main thread.
@@ -50,17 +54,99 @@ homes:
 warps:
   # When true, each warp needs basics.warps.<name> (or basics.warps.*).
   per-warp-permissions: false
+  # Menu icons per warp (material names). Others use an ender pearl.
+  icons:
+    shop: EMERALD
 
 tpa:
   timeout-seconds: 120
 
 chat:
-  # MiniMessage. Tags: <prefix> <suffix> (LuckPerms), <name>, <displayname>, <world>, <message>,
-  # and <papi:placeholder_name> when PlaceholderAPI is installed.
+  # MiniMessage. Tags: <prefix> <suffix> (LuckPerms), <name>, <displayname>, <world>, <ping>, <playtime>,
+  # <first-join>, <message>, and <papi:placeholder_name> when PlaceholderAPI is installed.
   format: '<prefix><name><suffix><dark_gray> » <white><message>'
+  # Card shown when hovering a name in chat; clicking the name starts a /msg. Remove the lines to turn it off.
+  # Same tags as the format, except <message>, <prefix> and <suffix>.
+  hover:
+    - '<gold><name>'
+    - '<gray>Playtime: <white><playtime>'
+    - '<gray>First joined: <white><first-join>'
+    - '<gray>World: <white><world>'
+    - '<dark_gray>Click to message'
+
+# ClaimMe integration. Only active when ClaimMe is installed. Bypass: basics.claims.bypass
+claims:
+  # /home, /sethome and /tpa refuse destinations in claims where the player isn't the owner or trusted.
+  protect-teleports: true
+  warps:
+    enabled: true
+    # Claim warps per player. basics.claimwarp.unlimited removes the cap.
+    max-per-player: 3
+
+gui:
+  # /homes, /warps, /kit and /tparequests open a menu for players. Set false for text lists.
+  enabled: true
+
+afk:
+  # Only real input counts as activity (movement keys, camera, chat, commands, interacting), so AFK pools and
+  # water streams don't keep players active.
+  idle-seconds: 300
+  # Kick players who stay AFK this long after going AFK. 0 = never. Bypass: basics.afk.kick-exempt
+  kick-after-seconds: 0
+  broadcast: true
+  # How AFK players appear in the tab list.
+  tab-format: '<gray>[AFK] <name>'
+
+playtime:
+  save-minutes: 5
+  # Rewards use active (non-AFK) playtime. 'after' pays once; 'every' repeats. Money is paid through
+  # NineTwoFiveBanking. Commands run from the console with <name> and <uuid> replaced.
+  rewards:
+    first-hour:
+      after: 1h
+      money: 250
+      message: '<green>Thanks for playing an hour! You received <money>.'
+    hourly:
+      every: 1h
+      money: 50
+      message: '<gray>+<money> for an hour of active play.'
 
 moderation:
   default-reason: 'No reason given'
+
+staff:
+  # Buttons in /punish <player>. action: warn, kick, mute or ban. Leave duration empty for permanent.
+  presets:
+    spam:
+      name: '<yellow>Spam'
+      icon: PAPER
+      action: mute
+      duration: 30m
+      reason: Spamming chat
+    toxicity:
+      name: '<gold>Toxicity'
+      icon: BLAZE_POWDER
+      action: mute
+      duration: 1d
+      reason: Toxic behaviour
+    griefing:
+      name: '<red>Griefing'
+      icon: TNT
+      action: ban
+      duration: 7d
+      reason: Griefing
+    cheating:
+      name: '<dark_red>Cheating'
+      icon: BARRIER
+      action: ban
+      duration: ''
+      reason: Cheating or hacked client
+
+discord:
+  # Paste a channel webhook URL (Channel settings > Integrations > Webhooks). Empty = off.
+  webhook-url: ''
+  # Which staff actions to post: warn, kick, ban, tempban, unban, mute, tempmute, unmute, note
+  log: [warn, kick, ban, tempban, unban, mute, tempmute, unmute]
 
 motd-on-join: true
 motd:

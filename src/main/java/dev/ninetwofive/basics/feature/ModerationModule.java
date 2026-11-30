@@ -6,6 +6,7 @@ import dev.ninetwofive.basics.BasicsPlugin;
 import dev.ninetwofive.basics.Messages;
 import dev.ninetwofive.basics.command.Cmd;
 import dev.ninetwofive.basics.module.Module;
+import dev.ninetwofive.basics.storage.History;
 import dev.ninetwofive.basics.user.UserService.Profile;
 import dev.ninetwofive.basics.user.Vanish;
 import dev.ninetwofive.basics.util.Durations;
@@ -47,7 +48,7 @@ public final class ModerationModule implements Module, Listener {
 
     @Override
     public void enable() {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
         plugin.commands().add(new KickCmd(), new BanCmd("ban", false), new BanCmd("tempban", true), new UnbanCmd(),
                 new MuteCmd("mute", false), new MuteCmd("tempmute", true), new UnmuteCmd(), new VanishCmd());
     }
@@ -99,6 +100,7 @@ public final class ModerationModule implements Module, Listener {
             }
             String reason = args.length > 1 ? join(args, 1) : plugin.getConfig().getString("moderation.default-reason", "No reason given");
             target.kick(msg.get("moderation.kick-screen", p("reason", reason), p("actor", sender.getName())));
+            plugin.history().record(target.getUniqueId(), target.getName(), History.Kind.KICK, reason, sender.getName(), 0);
             notifyStaff("moderation.kicked", p("name", target.getName()), p("actor", sender.getName()), p("reason", reason));
         }
 
@@ -136,6 +138,8 @@ public final class ModerationModule implements Module, Listener {
                 }
                 var banProfile = Bukkit.createProfile(profile.id(), profile.name());
                 Bukkit.getBanList(BanListType.PROFILE).addBan(banProfile, reason, duration, sender.getName());
+                plugin.history().record(profile.id(), profile.name(), duration == null ? History.Kind.BAN : History.Kind.TEMPBAN,
+                        reason, sender.getName(), duration == null ? 0 : System.currentTimeMillis() + duration.toMillis());
                 String length = duration == null ? "permanent" : Durations.format(duration);
                 Player online = Bukkit.getPlayer(profile.id());
                 if (online != null) {
@@ -172,6 +176,7 @@ public final class ModerationModule implements Module, Listener {
                     return;
                 }
                 list.pardon(banProfile);
+                plugin.history().record(profile.id(), profile.name(), History.Kind.UNBAN, null, sender.getName(), 0);
                 notifyStaff("moderation.unbanned", p("name", profile.name()), p("actor", sender.getName()));
             });
         }
@@ -205,6 +210,8 @@ public final class ModerationModule implements Module, Listener {
                 }
                 long until = duration == null ? Long.MAX_VALUE : System.currentTimeMillis() + duration.toMillis();
                 plugin.users().setMute(profile.id(), until, reason);
+                plugin.history().record(profile.id(), profile.name(), duration == null ? History.Kind.MUTE : History.Kind.TEMPMUTE,
+                        reason, sender.getName(), duration == null ? 0 : until);
                 String length = duration == null ? "permanent" : Durations.format(duration);
                 Player online = Bukkit.getPlayer(profile.id());
                 if (online != null) {
@@ -234,6 +241,7 @@ public final class ModerationModule implements Module, Listener {
             }
             resolve(sender, args[0], profile -> {
                 plugin.users().setMute(profile.id(), 0, null);
+                plugin.history().record(profile.id(), profile.name(), History.Kind.UNMUTE, null, sender.getName(), 0);
                 Player online = Bukkit.getPlayer(profile.id());
                 if (online != null) {
                     msg.send(online, "mute.unmuted-notice");

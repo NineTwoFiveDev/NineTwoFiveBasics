@@ -58,6 +58,11 @@ public final class KitsModule implements Module {
         plugin.commands().add(new KitCmd(), new CreateKitCmd(), new DelKitCmd());
     }
 
+    @Override
+    public void reload() {
+        load();
+    }
+
     private void load() {
         kits.clear();
         YamlConfiguration yml = YamlConfiguration.loadConfiguration(file);
@@ -134,6 +139,10 @@ public final class KitsModule implements Module {
         protected void run(@NotNull CommandSender sender, @NotNull String @NotNull [] args) {
             if (args.length == 0) {
                 List<String> names = kits.keySet().stream().filter(k -> allowed(sender, k)).toList();
+                if (sender instanceof Player player && plugin.guiEnabled() && !names.isEmpty()) {
+                    openGui(player, names);
+                    return;
+                }
                 msg.send(sender, names.isEmpty() ? "kit.none" : "kit.list", p("kits", String.join(", ", names)));
                 return;
             }
@@ -182,6 +191,42 @@ public final class KitsModule implements Module {
             }
             return args.length == 2 && sender.hasPermission("basics.kit.others") ? onlineNames(sender, args[1]) : List.of();
         }
+    }
+
+    /** Remaining cooldown in ms (0 = ready, -1 = already claimed once-only kit). */
+    private long remaining(Player player, Kit kit) {
+        if (player.hasPermission("basics.kit.bypass-cooldown")) {
+            return 0;
+        }
+        Long used = plugin.users().get(player).kitUsedAt(kit.name());
+        if (used == null) {
+            return 0;
+        }
+        if (kit.cooldownSeconds() < 0) {
+            return -1;
+        }
+        return Math.max(0, used + kit.cooldownSeconds() * 1000L - System.currentTimeMillis());
+    }
+
+    private void openGui(Player player, List<String> names) {
+        var msg = plugin.messages();
+        List<Kit> list = names.stream().map(kits::get).toList();
+        dev.ninetwofive.basics.gui.PagedMenu.open(player, msg.get("gui.kits-title"), list,
+                kit -> {
+                    long left = remaining(player, kit);
+                    ItemStack shown = kit.items().isEmpty() ? new ItemStack(Material.CHEST) : kit.items().get(0).clone();
+                    shown.setAmount(1);
+                    String status = left == 0 ? "gui.kit-ready" : left < 0 ? "gui.kit-claimed" : "gui.kit-cooldown";
+                    List<net.kyori.adventure.text.Component> lore = new ArrayList<>(
+                            msg.lore("gui.kit-lore", p("count", kit.items().size())));
+                    lore.addAll(msg.lore(status, p("time", Durations.format(Duration.ofMillis(Math.max(0, left))))));
+                    var icon = dev.ninetwofive.basics.gui.Menu.icon(shown.getType(), msg.get("gui.kit-name", p("kit", kit.name())), lore);
+                    return icon;
+                },
+                (kit, click) -> {
+                    player.closeInventory();
+                    player.performCommand("kit " + kit.name());
+                }, 0);
     }
 
     private final class CreateKitCmd extends Cmd {

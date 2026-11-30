@@ -40,6 +40,7 @@ public final class ChatModule implements Module, Listener {
     private @Nullable LuckPermsMeta luckPerms;
     private boolean papi;
     private String format = "";
+    private java.util.List<String> hover = java.util.List.of();
 
     public ChatModule(@NotNull BasicsPlugin plugin) {
         this.plugin = plugin;
@@ -53,11 +54,12 @@ public final class ChatModule implements Module, Listener {
     @Override
     public void enable() {
         format = plugin.getConfig().getString("chat.format", "<prefix><name><suffix><gray>: <white><message>");
+        hover = plugin.getConfig().getStringList("chat.hover");
         if (Bukkit.getPluginManager().isPluginEnabled("LuckPerms")) {
             luckPerms = LuckPermsMeta.create();
         }
         papi = Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI");
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -88,17 +90,37 @@ public final class ChatModule implements Module, Listener {
             prefix = luckPerms.prefix(player);
             suffix = luckPerms.suffix(player);
         }
-        TagResolver.Builder tags = TagResolver.builder().resolvers(
+        TagResolver common = commonTags(player);
+        Component name = Component.text(player.getName());
+        Component displayName = player.displayName();
+        if (!hover.isEmpty()) {
+            Component card = Messages.lines(hover, common, Messages.p("name", player.getName()));
+            var click = net.kyori.adventure.text.event.ClickEvent.suggestCommand("/msg " + player.getName() + " ");
+            name = name.hoverEvent(card).clickEvent(click);
+            displayName = displayName.hoverEvent(card).clickEvent(click);
+        }
+        return Messages.parse(format, common,
                 Messages.c("prefix", LEGACY.deserialize(prefix)),
                 Messages.c("suffix", LEGACY.deserialize(suffix)),
-                Messages.p("name", player.getName()),
-                Messages.c("displayname", player.displayName()),
-                Messages.p("world", player.getWorld().getName()),
+                Messages.c("name", name),
+                Messages.c("displayname", displayName),
                 Messages.c("message", message));
+    }
+
+    /** Tags usable in both the chat format and the hover card. */
+    private TagResolver commonTags(Player player) {
+        long active = plugin.activePlaytime(player.getUniqueId());
+        String firstJoin = java.time.format.DateTimeFormatter.ISO_LOCAL_DATE.format(java.time.Instant
+                .ofEpochMilli(plugin.users().get(player).firstJoin()).atZone(java.time.ZoneId.systemDefault()));
+        TagResolver.Builder tags = TagResolver.builder().resolvers(
+                Messages.p("world", player.getWorld().getName()),
+                Messages.p("ping", player.getPing()),
+                Messages.p("first-join", firstJoin),
+                Messages.p("playtime", active < 0 ? "?" : dev.ninetwofive.basics.util.Durations.format(java.time.Duration.ofSeconds(active))));
         if (papi) {
             tags.resolver(papiTag(player));
         }
-        return Messages.parse(format, tags.build());
+        return tags.build();
     }
 
     private static TagResolver papiTag(Player player) {

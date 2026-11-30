@@ -89,7 +89,8 @@ public final class TeleportService implements Listener {
 
     private void ensureTask() {
         if (task == null) {
-            task = Bukkit.getScheduler().runTaskTimer(plugin, this::check, CHECK_PERIOD_TICKS, CHECK_PERIOD_TICKS);
+            Runnable check = plugin instanceof dev.ninetwofive.basics.BasicsPlugin b ? b.timed("teleport", this::check) : this::check;
+            task = Bukkit.getScheduler().runTaskTimer(plugin, check, CHECK_PERIOD_TICKS, CHECK_PERIOD_TICKS);
         }
     }
 

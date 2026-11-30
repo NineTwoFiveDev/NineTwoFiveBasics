@@ -128,6 +128,9 @@ public final class HomesModule implements Module {
                 msg.send(player, "error.world-missing", p("world", pos.world()));
                 return;
             }
+            if (!plugin.claimAllows(player, loc)) {
+                return;
+            }
             plugin.teleports().teleport(player, loc, () -> msg.send(player, "home.teleported", p("home", name)));
         }
 
@@ -157,6 +160,9 @@ public final class HomesModule implements Module {
                 return;
             }
             User user = plugin.users().get(player);
+            if (!plugin.claimAllows(player, player.getLocation())) {
+                return;
+            }
             int limit = limit(player);
             if (!user.homes().containsKey(name) && limit >= 0 && user.homes().size() >= limit) {
                 msg.send(player, "home.limit", p("limit", limit));
@@ -195,6 +201,43 @@ public final class HomesModule implements Module {
         }
     }
 
+    private void openGui(Player player) {
+        var msg = plugin.messages();
+        User user = plugin.users().get(player);
+        List<Map.Entry<String, Position>> entries = new java.util.ArrayList<>(user.homes().entrySet());
+        entries.sort(Map.Entry.comparingByKey());
+        int limit = limit(player);
+        dev.ninetwofive.basics.gui.PagedMenu.open(player,
+                msg.get("gui.homes-title", p("count", entries.size()), p("limit", limit < 0 ? "∞" : String.valueOf(limit))),
+                entries,
+                e -> dev.ninetwofive.basics.gui.Menu.icon(org.bukkit.Material.RED_BED,
+                        msg.get("gui.home-name", p("home", e.getKey())),
+                        msg.lore("gui.home-lore", p("world", e.getValue().world()), p("x", (int) e.getValue().x()),
+                                p("y", (int) e.getValue().y()), p("z", (int) e.getValue().z()))),
+                (e, click) -> {
+                    if (click == org.bukkit.event.inventory.ClickType.SHIFT_RIGHT) {
+                        plugin.users().deleteHome(user, e.getKey());
+                        msg.send(player, "home.deleted", p("home", e.getKey()));
+                        if (user.homes().isEmpty()) {
+                            player.closeInventory();
+                        } else {
+                            openGui(player);
+                        }
+                        return;
+                    }
+                    player.closeInventory();
+                    Location loc = e.getValue().toLocation();
+                    if (loc == null) {
+                        msg.send(player, "error.world-missing", p("world", e.getValue().world()));
+                        return;
+                    }
+                    if (!plugin.claimAllows(player, loc)) {
+                        return;
+                    }
+                    plugin.teleports().teleport(player, loc, () -> msg.send(player, "home.teleported", p("home", e.getKey())));
+                }, 0);
+    }
+
     private final class HomesCmd extends Cmd {
         HomesCmd() {
             super(HomesModule.this.plugin, "homes", "basics.home", "Lists your homes.");
@@ -208,6 +251,10 @@ public final class HomesModule implements Module {
             }
             Map<String, Position> homes = plugin.users().get(player).homes();
             int limit = limit(player);
+            if (plugin.guiEnabled() && !homes.isEmpty() && !(args.length > 0 && args[0].equalsIgnoreCase("text"))) {
+                openGui(player);
+                return;
+            }
             if (homes.isEmpty()) {
                 msg.send(player, "home.none");
             } else {

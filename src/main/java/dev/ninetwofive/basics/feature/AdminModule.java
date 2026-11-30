@@ -52,7 +52,7 @@ public final class AdminModule implements Module, Listener {
 
     @Override
     public void enable() {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
         plugin.commands().add(
                 new FlyCmd(), new GameModeCmd(), new GmShortcut("gmc", GameMode.CREATIVE), new GmShortcut("gms", GameMode.SURVIVAL),
                 new GmShortcut("gma", GameMode.ADVENTURE), new GmShortcut("gmsp", GameMode.SPECTATOR),

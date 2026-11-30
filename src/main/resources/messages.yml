@@ -66,6 +66,7 @@ msg:
   from: '<gray>[<white><name></white> → <white>me</white>]</gray> <message>'
   spy: '<dark_gray>[spy] <from> → <to>: <message>'
   no-reply: '<prefix><red>You have nobody to reply to.'
+  target-afk: '<prefix><gray><white><name></white> is AFK and may not reply right away.'
 
 ignore:
   added: '<prefix><gray>You are now ignoring <white><name></white>.'
@@ -164,3 +165,126 @@ kit:
   created: '<prefix><green>Kit <white><kit></white> saved with <count> items.'
   deleted: '<prefix><green>Kit <white><kit></white> deleted.'
   empty-inventory: '<prefix><red>Your inventory is empty.'
+
+afk:
+  now-afk: '<gray>* <white><name></white> is now AFK.'
+  back: '<gray>* <white><name></white> is no longer AFK.'
+  kicked: '<red>You were kicked for being AFK too long.'
+
+playtime:
+  loading: '<prefix><gray>Your playtime is still loading. Try again in a moment.'
+  show: '<prefix><white><name></white><gray>: <white><active></white> active, <white><total></white> total.'
+  top-header: '<prefix><gold>Most active players'
+  top-line: '<gray><rank>. <white><name></white> <dark_gray>-</dark_gray> <white><time>'
+
+gui:
+  homes-title: '<dark_gray>Homes (<count>/<limit>)'
+  home-name: '<gold><home>'
+  home-lore:
+    - '<gray><world> <x>, <y>, <z>'
+    - ''
+    - '<yellow>Click</yellow> <gray>to teleport'
+    - '<red>Shift + right-click</red> <gray>to delete'
+  warps-title: '<dark_gray>Warps (<count>)'
+  warp-name: '<aqua><warp>'
+  warp-lore:
+    - '<gray><world>'
+    - ''
+    - '<yellow>Click</yellow> <gray>to warp'
+  kits-title: '<dark_gray>Kits'
+  kit-name: '<gold><kit>'
+  kit-lore:
+    - '<gray><count> items'
+  kit-ready: '<green>Click to claim'
+  kit-cooldown: '<red>Available in <time>'
+  kit-claimed: '<red>Already claimed'
+  tpa-title: '<dark_gray>Teleport requests (<count>)'
+  tpa-name: '<white><name>'
+  tpa-lore:
+    - '<gray>Wants to teleport to you'
+    - '<dark_gray>Expires in <seconds>s'
+    - ''
+    - '<green>Left-click</green> <gray>to accept'
+    - '<red>Right-click</red> <gray>to deny'
+  claim-warps-title: '<dark_gray>Claim warps (<count>)'
+  claim-warp-name: '<aqua><warp> <gray>by <white><owner>'
+  claim-warp-lore:
+    - '<gray><world>'
+    - ''
+    - '<yellow>Click</yellow> <gray>to warp'
+  claim-warp-lore-private:
+    - '<gray><world> <dark_gray>(trusted only)'
+    - ''
+    - '<yellow>Click</yellow> <gray>to warp'
+  punish-title: '<dark_gray>Punish <name>'
+  punish-head: '<white><name>'
+  punish-head-lore:
+    - '<gray>Last <count> entries:'
+  punish-preset-lore:
+    - '<gray>Action: <white><action>'
+    - '<gray>Length: <white><duration>'
+    - '<gray>Reason: <white><reason>'
+    - ''
+    - '<yellow>Click</yellow> <gray>to apply'
+  tpa-lore-here:
+    - '<gray>Wants you to teleport to them'
+    - '<dark_gray>Expires in <seconds>s'
+    - ''
+    - '<green>Left-click</green> <gray>to accept'
+    - '<red>Right-click</red> <gray>to deny'
+
+claims:
+  untrusted: '<prefix><red>You aren''t trusted in the claim <white><claim></white>.'
+  tpa-blocked: '<prefix><red><white><name></white> isn''t trusted in the claim you''re standing in.'
+  warp-none: '<prefix><gray>There are no claim warps you can visit.'
+  warp-list: '<prefix><gray>Claim warps: <white><warps>'
+  warp-not-found: '<prefix><red>No claim warp named <white><warp></white>.'
+  warp-gone: '<prefix><red>The claim for <white><warp></white> no longer exists.'
+  warp-private: '<prefix><red><white><warp></white> is only open to players trusted in that claim.'
+  warp-teleported: '<prefix><gray>Warped to <white><owner></white>''s <white><warp></white>.'
+  warp-not-owner: '<prefix><red>Stand inside a claim you own to set a claim warp.'
+  warp-limit: '<prefix><red>You can only have <white><limit></white> claim warps.'
+  warp-set: '<prefix><green>Public claim warp <white><warp></white> set in <white><claim></white>.'
+  warp-set-private: '<prefix><green>Trusted-only claim warp <white><warp></white> set in <white><claim></white>.'
+  warp-deleted: '<prefix><green>Claim warp <white><warp></white> deleted.'
+
+staff:
+  warned: '<prefix><gray>Warned <white><name></white>: <reason>'
+  warned-notice: '<prefix><red>You were warned by <white><actor></white>: <white><reason>'
+  note-added: '<prefix><green>Note added to <white><name></white>.'
+  note-deleted: '<prefix><green>Note #<id> deleted.'
+  note-not-found: '<prefix><red>No note #<id>.'
+  notes-header: '<prefix><gold>Notes for <white><name></white>'
+  history-header: '<prefix><gold>History for <white><name></white> <gray>(latest <count>)'
+  history-empty: '<gray>  Nothing recorded.'
+  history-line: '<dark_gray>#<id></dark_gray> <gray><date></gray> <white><kind></white> <gray><reason></gray> <dark_gray>by <actor> <expires>'
+  no-presets: '<prefix><red>No punish presets are configured (staff.presets in config.yml).'
+
+perf:
+  title: '<dark_gray>NineTwoFiveBasics performance'
+  server-name: '<gold>Server'
+  server-lore:
+    - '<gray>TPS: <white><tps>'
+    - '<gray>MSPT: <white><mspt> ms'
+    - '<gray>Measuring for <white><minutes></white> min'
+  module-name: '<white><name>'
+  module-lore:
+    - '<gray>Calls: <white><calls>'
+    - '<gray>Total: <white><total> ms'
+    - '<gray>Average: <white><avg> µs'
+    - '<gray>Slowest: <white><max> ms'
+    - '<gray>Per tick: <white><pertick> ms'
+  reset-name: '<red>Reset timings'
+  reset-lore:
+    - '<gray>Start measuring from zero'
+  header: '<prefix><gold>Performance <gray>(TPS <white><tps></white>, MSPT <white><mspt></white>, <minutes> min)'
+  line: '<white><name></white> <gray>calls <white><calls></white>, total <white><total>ms</white>, avg <white><avg>µs</white>, max <white><max>ms</white>, <white><pertick></white> ms/tick'
+  reset: '<prefix><green>Timings reset.'
+
+import:
+  no-folder: '<prefix><red>No EssentialsX folder found at <white><path></white>.'
+  started: '<prefix><gray>Importing EssentialsX data in the background...'
+  done: '<prefix><green>Imported <white><players></white> players, <white><homes></white> homes, <white><warps></white> warps, <white><kits></white> kits. Spawn: <white><spawn></white>.'
+  kit-warning: '<prefix><yellow><count> kit item lines had enchantments or names in Essentials'' text format and were imported as plain items. Recreate those with /createkit.'
+  rejoin: '<prefix><gray>Players who are online now will see their imported homes after they rejoin.'
+  failed: '<prefix><red>Import failed: <white><error></white>. See the console.'

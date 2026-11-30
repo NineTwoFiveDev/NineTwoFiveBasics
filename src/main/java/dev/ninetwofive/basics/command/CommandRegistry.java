@@ -10,9 +10,23 @@ import org.jetbrains.annotations.NotNull;
 public final class CommandRegistry {
 
     private final List<Cmd> commands = new ArrayList<>();
+    private final dev.ninetwofive.basics.perf.Timings timings;
+    private String owner = "core";
+
+    public CommandRegistry(@NotNull dev.ninetwofive.basics.perf.Timings timings) {
+        this.timings = timings;
+    }
+
+    /** The module that commands added from now on belong to, for timings. */
+    public void owner(@NotNull String module) {
+        this.owner = module;
+    }
 
     public void add(@NotNull Cmd... cmds) {
-        commands.addAll(List.of(cmds));
+        for (Cmd cmd : cmds) {
+            cmd.timeWith(timings.bucket(owner));
+            commands.add(cmd);
+        }
     }
 
     public void install(@NotNull JavaPlugin plugin) {

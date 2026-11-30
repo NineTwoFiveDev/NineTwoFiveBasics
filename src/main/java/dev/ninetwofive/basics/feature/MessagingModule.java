@@ -53,6 +53,9 @@ public final class MessagingModule implements Module {
         UUID toId = to instanceof Player tp ? tp.getUniqueId() : CONSOLE;
 
         msg.send(from, "msg.to", p("name", toName), p("message", text));
+        if (to instanceof Player tp && plugin.isAfk(tp.getUniqueId())) {
+            msg.send(from, "msg.target-afk", p("name", toName));
+        }
         boolean ignored = to instanceof Player tp && plugin.users().get(tp).isIgnoring(fromId)
                 && !from.hasPermission("basics.ignore.exempt");
         if (!ignored) {

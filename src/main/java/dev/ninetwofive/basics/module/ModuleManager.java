@@ -29,6 +29,9 @@ public final class ModuleManager {
             return;
         }
         Module module = factory.get();
+        if (plugin instanceof dev.ninetwofive.basics.BasicsPlugin basics) {
+            basics.commands().owner(id);
+        }
         try {
             module.enable();
             enabled.add(module);
@@ -51,6 +54,16 @@ public final class ModuleManager {
             }
         }
         enabled.clear();
+    }
+
+    public void reloadAll() {
+        for (Module module : enabled) {
+            try {
+                module.reload();
+            } catch (RuntimeException e) {
+                plugin.getLogger().log(Level.WARNING, "Module '" + module.id() + "' failed to reload", e);
+            }
+        }
     }
 
     public @NotNull List<Module> enabled() {

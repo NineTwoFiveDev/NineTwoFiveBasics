@@ -27,6 +27,7 @@ public abstract class Cmd implements BasicCommand {
     private final String permission;
     private final String description;
     private final List<String> aliases;
+    private dev.ninetwofive.basics.perf.Timings.Bucket timing;
 
     protected Cmd(@NotNull BasicsPlugin plugin, @NotNull String name, @Nullable String permission,
                   @NotNull String description, @NotNull String... aliases) {
@@ -55,9 +56,20 @@ public abstract class Cmd implements BasicCommand {
         return permission;
     }
 
+    void timeWith(dev.ninetwofive.basics.perf.Timings.Bucket bucket) {
+        this.timing = bucket;
+    }
+
     @Override
     public final void execute(@NotNull CommandSourceStack source, @NotNull String @NotNull [] args) {
-        run(source.getSender(), args);
+        long start = System.nanoTime();
+        try {
+            run(source.getSender(), args);
+        } finally {
+            if (timing != null) {
+                timing.add(System.nanoTime() - start);
+            }
+        }
     }
 
     @Override

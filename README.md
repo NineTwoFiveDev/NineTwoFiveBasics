@@ -10,8 +10,11 @@ come from NineTwoFiveBanking.
 ./gradlew build
 ```
 
-The plugin jar is `build/libs/NineTwoFiveBasics-<version>.jar`. Optional: LuckPerms (chat prefixes and suffixes) and
-PlaceholderAPI (`<papi:...>` tags in the chat format).
+The plugin jar is `build/libs/NineTwoFiveBasics-<version>.jar`. Optional: LuckPerms (chat prefixes and suffixes),
+PlaceholderAPI (`<papi:...>` tags in the chat format) and NineTwoFiveBanking (playtime money rewards).
+
+The NineTwoFiveBanking and ClaimMe APIs are copied as source under `src/bankingApi` and `src/claimmeApi`, because
+those plugins are not on a Maven repository. They are compile-only and never shaded.
 
 ## Why it is lighter
 
@@ -40,7 +43,15 @@ PlaceholderAPI (`<papi:...>` tags in the chat format).
 | admin | `/fly`, `/gamemode` (`/gmc` `/gms` `/gma` `/gmsp`), `/heal`, `/feed`, `/god`, `/speed`, `/tp`, `/tphere`, `/invsee`, `/enderchest`, `/hat`, `/workbench`, `/seen`, `/list`, `/broadcast`, `/motd`, `/rules` |
 | moderation | `/kick`, `/ban`, `/tempban`, `/unban`, `/mute [duration]`, `/tempmute`, `/unmute`, `/vanish` |
 | kits | `/kit [name] [player]`, `/createkit <name> [cooldown]`, `/delkit <name>` |
-| core | `/basics reload`, `/basics version` |
+| afk | `/afk`; automatic AFK that ignores AFK pools and water streams, AFK tag in the tab list, optional kick |
+| playtime | `/playtime [player]`, `/playtimetop`; total and active time, rewards paid through NineTwoFiveBanking |
+| claims | Only with ClaimMe: `/home`, `/sethome` and `/tpa` respect claim trust; claim warps with `/claimwarp`, `/setclaimwarp <name> [public\|private]`, `/delclaimwarp` |
+| staff | `/warn`, `/note`, `/notes`, `/delnote`, `/history`, `/punish <player>` (menu with preset reasons from config) |
+| discord | Posts warns, kicks, bans and mutes to a Discord webhook (`discord.webhook-url`) |
+| core | `/basics reload`, `/basics version`, `/basics perf [reset]`, `/basics import essentials` |
+
+Menus: `/homes`, `/warps`, `/kit` and `/tparequests` open a chest menu for players (`gui.enabled`). Names in chat show a
+hover card (playtime, first join, world) and click to `/msg`.
 
 Durations look like `30m`, `12h`, `7d` or `1d12h`.
 
@@ -54,6 +65,16 @@ Durations look like `30m`, `12h`, `7d` or `1d12h`.
 - Each command's own node is `basics.<command>`, and `basics.<command>.others` for acting on another player. Full list in
   `src/main/resources/paper-plugin.yml`.
 
+## Performance panel
+
+`/basics perf` opens a live menu (refreshing every second) with time spent per module: calls, total, average, slowest
+call and milliseconds per tick, next to the server's TPS and MSPT. Listeners, commands and repeating tasks are timed
+per module; database time is shown separately because it runs off the main thread. From the console it prints a
+table. `/basics perf reset` starts measuring from zero.
+
 ## Coming from EssentialsX
 
-Homes, warps and kits are not imported automatically yet. Bans already live in the vanilla ban list, so they carry over.
+Run `/basics import essentials` (best with nobody online). It reads `plugins/Essentials` and imports homes, ignores,
+social spy, mutes, kit cooldowns, first/last seen, warps, spawn and kits. Kit items written in Essentials' text format
+keep their material and amount; enchantments and names on those lines need re-creating with `/createkit`. Bans
+already live in the vanilla ban list, so they carry over.
