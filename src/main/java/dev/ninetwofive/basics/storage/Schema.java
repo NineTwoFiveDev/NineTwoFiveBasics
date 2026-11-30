@@ -33,6 +33,10 @@ public final class Schema {
                     + "uuid CHAR(36) NOT NULL, ignored CHAR(36) NOT NULL, PRIMARY KEY (uuid, ignored))");
             s.execute("CREATE TABLE IF NOT EXISTS basics_kit_usage ("
                     + "uuid CHAR(36) NOT NULL, kit VARCHAR(32) NOT NULL, used_at BIGINT NOT NULL, PRIMARY KEY (uuid, kit))");
+            s.execute("CREATE TABLE IF NOT EXISTS basics_claim_warps ("
+                    + "owner CHAR(36) NOT NULL, name VARCHAR(32) NOT NULL, claim_id CHAR(36) NOT NULL, "
+                    + "world VARCHAR(64) NOT NULL, x DOUBLE NOT NULL, y DOUBLE NOT NULL, z DOUBLE NOT NULL, "
+                    + "yaw FLOAT NOT NULL, pitch FLOAT NOT NULL, is_public TINYINT NOT NULL DEFAULT 1, PRIMARY KEY (owner, name))");
             s.execute("CREATE TABLE IF NOT EXISTS basics_playtime ("
                     + "uuid CHAR(36) NOT NULL PRIMARY KEY, total_seconds BIGINT NOT NULL DEFAULT 0, "
                     + "active_seconds BIGINT NOT NULL DEFAULT 0)");

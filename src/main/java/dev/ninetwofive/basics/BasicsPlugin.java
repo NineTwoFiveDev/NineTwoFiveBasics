@@ -40,6 +40,7 @@ public final class BasicsPlugin extends JavaPlugin {
     private TeleportService teleports;
     private ModuleManager modules;
     private volatile java.util.function.Predicate<java.util.UUID> afkCheck = id -> false;
+    private volatile java.util.function.BiPredicate<org.bukkit.entity.Player, org.bukkit.Location> claimGuard = (p, l) -> true;
     private volatile java.util.function.ToLongFunction<java.util.UUID> playtimeLookup = id -> -1;
 
     @Override
@@ -80,6 +81,9 @@ public final class BasicsPlugin extends JavaPlugin {
         modules.register("kits", () -> new KitsModule(this));
         modules.register("afk", () -> new dev.ninetwofive.basics.feature.AfkModule(this));
         modules.register("playtime", () -> new dev.ninetwofive.basics.feature.PlaytimeModule(this));
+        if (getServer().getPluginManager().isPluginEnabled("ClaimMe")) {
+            modules.register("claims", () -> new dev.ninetwofive.basics.feature.ClaimsModule(this));
+        }
         commands.add(new BasicsCmd());
         commands.install(this);
 
@@ -118,6 +122,18 @@ public final class BasicsPlugin extends JavaPlugin {
     public long activePlaytime(@NotNull java.util.UUID id) { return playtimeLookup.applyAsLong(id); }
 
     public void setPlaytimeLookup(@NotNull java.util.function.ToLongFunction<java.util.UUID> lookup) { this.playtimeLookup = lookup; }
+
+    /**
+     * Whether a player may teleport to (or set a home at) a location under claim rules. Always true unless the
+     * claims module is on; it sends its own denial message when it returns false.
+     */
+    public boolean claimAllows(@NotNull org.bukkit.entity.Player player, @NotNull org.bukkit.Location location) {
+        return claimGuard.test(player, location);
+    }
+
+    public void setClaimGuard(@NotNull java.util.function.BiPredicate<org.bukkit.entity.Player, org.bukkit.Location> guard) {
+        this.claimGuard = guard;
+    }
 
     public void setAfkCheck(@NotNull java.util.function.Predicate<java.util.UUID> check) { this.afkCheck = check; }
 

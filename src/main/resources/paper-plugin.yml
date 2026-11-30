@@ -47,6 +47,8 @@ permissions:
       basics.afk: true
       basics.playtime: true
       basics.playtime.top: true
+      basics.claimwarp: true
+      basics.claimwarp.set: true
   basics.spawn:
     default: true
   basics.home:
@@ -90,6 +92,8 @@ permissions:
       basics.player: true
       basics.playtime.others: true
       basics.afk.kick-exempt: true
+      basics.claims.bypass: true
+      basics.claimwarp.unlimited: true
       basics.spawn.others: true
       basics.setspawn: true
       basics.home.others: true
@@ -270,4 +274,12 @@ permissions:
     description: Never marked AFK automatically. Not part of basics.staff.
     default: false
   basics.afk.kick-exempt:
+    default: op
+  basics.claimwarp:
+    default: true
+  basics.claimwarp.set:
+    default: true
+  basics.claims.bypass:
+    default: op
+  basics.claimwarp.unlimited:
     default: op

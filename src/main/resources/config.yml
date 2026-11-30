@@ -72,6 +72,15 @@ chat:
     - '<gray>World: <white><world>'
     - '<dark_gray>Click to message'
 
+# ClaimMe integration. Only active when ClaimMe is installed. Bypass: basics.claims.bypass
+claims:
+  # /home, /sethome and /tpa refuse destinations in claims where the player isn't the owner or trusted.
+  protect-teleports: true
+  warps:
+    enabled: true
+    # Claim warps per player. basics.claimwarp.unlimited removes the cap.
+    max-per-player: 3
+
 gui:
   # /homes, /warps, /kit and /tparequests open a menu for players. Set false for text lists.
   enabled: true

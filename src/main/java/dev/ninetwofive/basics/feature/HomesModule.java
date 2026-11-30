@@ -128,6 +128,9 @@ public final class HomesModule implements Module {
                 msg.send(player, "error.world-missing", p("world", pos.world()));
                 return;
             }
+            if (!plugin.claimAllows(player, loc)) {
+                return;
+            }
             plugin.teleports().teleport(player, loc, () -> msg.send(player, "home.teleported", p("home", name)));
         }
 
@@ -157,6 +160,9 @@ public final class HomesModule implements Module {
                 return;
             }
             User user = plugin.users().get(player);
+            if (!plugin.claimAllows(player, player.getLocation())) {
+                return;
+            }
             int limit = limit(player);
             if (!user.homes().containsKey(name) && limit >= 0 && user.homes().size() >= limit) {
                 msg.send(player, "home.limit", p("limit", limit));
@@ -223,6 +229,9 @@ public final class HomesModule implements Module {
                     Location loc = e.getValue().toLocation();
                     if (loc == null) {
                         msg.send(player, "error.world-missing", p("world", e.getValue().world()));
+                        return;
+                    }
+                    if (!plugin.claimAllows(player, loc)) {
                         return;
                     }
                     plugin.teleports().teleport(player, loc, () -> msg.send(player, "home.teleported", p("home", e.getKey())));

@@ -45,6 +45,7 @@ those plugins are not on a Maven repository. They are compile-only and never sha
 | kits | `/kit [name] [player]`, `/createkit <name> [cooldown]`, `/delkit <name>` |
 | afk | `/afk`; automatic AFK that ignores AFK pools and water streams, AFK tag in the tab list, optional kick |
 | playtime | `/playtime [player]`, `/playtimetop`; total and active time, rewards paid through NineTwoFiveBanking |
+| claims | Only with ClaimMe: `/home`, `/sethome` and `/tpa` respect claim trust; claim warps with `/claimwarp`, `/setclaimwarp <name> [public\|private]`, `/delclaimwarp` |
 | core | `/basics reload`, `/basics version` |
 
 Menus: `/homes`, `/warps`, `/kit` and `/tparequests` open a chest menu for players (`gui.enabled`). Names in chat show a

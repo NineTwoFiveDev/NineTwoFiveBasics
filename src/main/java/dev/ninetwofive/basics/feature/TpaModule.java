@@ -142,6 +142,14 @@ public final class TpaModule implements Module, Listener {
                 msg.send(requester, "tpa.denied-by", p("name", target.getName()));
                 return;
             }
+            Player mover = request.here ? target : requester;
+            Player destination = request.here ? requester : target;
+            if (!plugin.claimAllows(mover, destination.getLocation())) {
+                if (mover != target) {
+                    msg.send(target, "claims.tpa-blocked", p("name", mover.getName()));
+                }
+                return;
+            }
             msg.send(target, "tpa.accepted", p("name", requester.getName()));
             msg.send(requester, "tpa.accepted-by", p("name", target.getName()));
             if (request.here) {
