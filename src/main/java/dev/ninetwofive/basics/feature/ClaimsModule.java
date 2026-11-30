@@ -287,10 +287,8 @@ public final class ClaimsModule implements Module {
         }
 
         private int maxWarps(Player player) {
-            if (player.hasPermission("basics.claimwarp.unlimited")) {
-                return -1;
-            }
-            return plugin.getConfig().getInt("claims.warps.max-per-player", 3);
+            return PermissionsHook.limit(player, "basics.claimwarp",
+                    () -> plugin.getConfig().getInt("claims.warps.max-per-player", 3));
         }
     }
 

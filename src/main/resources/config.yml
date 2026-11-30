@@ -44,7 +44,9 @@ spawn:
   override-beds: false
 
 homes:
-  # Max homes. "default" applies to everyone; each other key is granted by basics.homes.limit.<key>.
+  # Max homes. With NineTwoFivePermissions, set them there instead: meta basics.homes=<n> or the node
+  # basics.homes.<n> (highest wins). These limits are only used when neither is set, or without that plugin:
+  # "default" applies to everyone; each other key is granted by basics.homes.limit.<key>.
   # The highest limit a player has wins. basics.homes.unlimited removes the cap.
   limits:
     default: 2
@@ -62,7 +64,7 @@ tpa:
   timeout-seconds: 120
 
 chat:
-  # MiniMessage. Tags: <prefix> <suffix> (LuckPerms), <name>, <displayname>, <world>, <ping>, <playtime>,
+  # MiniMessage. Tags: <prefix> <suffix> (NineTwoFivePermissions; & codes or MiniMessage), <name>, <displayname>, <world>, <ping>, <playtime>,
   # <first-join>, <message>, and <papi:placeholder_name> when PlaceholderAPI is installed.
   format: '<prefix><name><suffix><dark_gray> » <white><message>'
   # Card shown when hovering a name in chat; clicking the name starts a /msg. Remove the lines to turn it off.
@@ -80,7 +82,8 @@ claims:
   protect-teleports: true
   warps:
     enabled: true
-    # Claim warps per player. basics.claimwarp.unlimited removes the cap.
+    # Claim warps per player. basics.claimwarp.unlimited removes the cap. With NineTwoFivePermissions, meta
+    # basics.claimwarp=<n> or the node basics.claimwarp.<n> overrides this per group or player.
     max-per-player: 3
 
 gui:

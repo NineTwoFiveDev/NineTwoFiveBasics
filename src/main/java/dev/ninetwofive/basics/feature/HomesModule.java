@@ -20,8 +20,9 @@ import org.bukkit.entity.Player;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * /home, /sethome, /delhome, /homes. Limits come from config {@code homes.limits}: each key maps to the
- * permission {@code basics.homes.limit.<key>}, and the highest one the player has wins.
+ * /home, /sethome, /delhome, /homes. Limits come from NineTwoFivePermissions when it sets one (meta
+ * {@code basics.homes} or node {@code basics.homes.<n>}), otherwise from config {@code homes.limits}: each key maps
+ * to the permission {@code basics.homes.limit.<key>}, and the highest one the player has wins.
  * Admins can use {@code /home <player>:<home>} with basics.home.others, including for offline players.
  */
 public final class HomesModule implements Module {
@@ -45,9 +46,10 @@ public final class HomesModule implements Module {
 
     /** Max homes for a player; -1 is unlimited. */
     int limit(Player player) {
-        if (player.hasPermission("basics.homes.unlimited")) {
-            return -1;
-        }
+        return PermissionsHook.limit(player, "basics.homes", () -> configLimit(player));
+    }
+
+    private int configLimit(Player player) {
         ConfigurationSection limits = plugin.getConfig().getConfigurationSection("homes.limits");
         if (limits == null) {
             return 1;
