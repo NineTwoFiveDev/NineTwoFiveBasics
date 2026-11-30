@@ -39,6 +39,8 @@ public final class BasicsPlugin extends JavaPlugin {
     private UserService users;
     private TeleportService teleports;
     private ModuleManager modules;
+    private volatile java.util.function.Predicate<java.util.UUID> afkCheck = id -> false;
+    private volatile java.util.function.ToLongFunction<java.util.UUID> playtimeLookup = id -> -1;
 
     @Override
     public void onEnable() {
@@ -63,6 +65,7 @@ public final class BasicsPlugin extends JavaPlugin {
         teleports = new TeleportService(this, messages);
         getServer().getPluginManager().registerEvents(users, this);
         getServer().getPluginManager().registerEvents(teleports, this);
+        getServer().getPluginManager().registerEvents(new dev.ninetwofive.basics.gui.MenuListener(), this);
 
         modules = new ModuleManager(this);
         modules.register("spawn", () -> new SpawnModule(this));
@@ -75,6 +78,8 @@ public final class BasicsPlugin extends JavaPlugin {
         modules.register("admin", () -> new AdminModule(this));
         modules.register("moderation", () -> new ModerationModule(this));
         modules.register("kits", () -> new KitsModule(this));
+        modules.register("afk", () -> new dev.ninetwofive.basics.feature.AfkModule(this));
+        modules.register("playtime", () -> new dev.ninetwofive.basics.feature.PlaytimeModule(this));
         commands.add(new BasicsCmd());
         commands.install(this);
 
@@ -102,6 +107,19 @@ public final class BasicsPlugin extends JavaPlugin {
     public @NotNull LocationStore locations() { return locations; }
     public @NotNull UserService users() { return users; }
     public @NotNull TeleportService teleports() { return teleports; }
+
+    /** Whether list commands (/homes, /warps, /kit, /tparequests) open a menu for players. */
+    public boolean guiEnabled() { return getConfig().getBoolean("gui.enabled", true); }
+
+    /** True if the AFK module is on and the player is AFK. */
+    public boolean isAfk(@NotNull java.util.UUID id) { return afkCheck.test(id); }
+
+    /** Active playtime in seconds for an online player, or -1 if the playtime module is off or still loading. */
+    public long activePlaytime(@NotNull java.util.UUID id) { return playtimeLookup.applyAsLong(id); }
+
+    public void setPlaytimeLookup(@NotNull java.util.function.ToLongFunction<java.util.UUID> lookup) { this.playtimeLookup = lookup; }
+
+    public void setAfkCheck(@NotNull java.util.function.Predicate<java.util.UUID> check) { this.afkCheck = check; }
 
     private final class BasicsCmd extends Cmd {
         BasicsCmd() {

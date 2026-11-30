@@ -44,7 +44,7 @@ public final class TpaModule implements Module, Listener {
     public void enable() {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         plugin.commands().add(new RequestCmd("tpa", false), new RequestCmd("tpahere", true), new AcceptCmd(true),
-                new AcceptCmd(false), new CancelCmd());
+                new AcceptCmd(false), new CancelCmd(), new RequestsCmd());
     }
 
     @EventHandler
@@ -170,6 +170,45 @@ public final class TpaModule implements Module, Listener {
             }
             return filter(live(player.getUniqueId()).keySet().stream()
                     .map(Bukkit::getPlayer).filter(java.util.Objects::nonNull).map(Player::getName), args[0]);
+        }
+    }
+
+    private final class RequestsCmd extends Cmd {
+        RequestsCmd() {
+            super(TpaModule.this.plugin, "tparequests", "basics.tpaccept", "Shows incoming teleport requests.", "tpalist");
+        }
+
+        @Override
+        protected void run(@NotNull CommandSender sender, @NotNull String @NotNull [] args) {
+            Player player = requirePlayer(sender);
+            if (player == null) {
+                return;
+            }
+            List<Player> from = live(player.getUniqueId()).keySet().stream().map(Bukkit::getPlayer)
+                    .filter(java.util.Objects::nonNull).toList();
+            if (from.isEmpty()) {
+                msg.send(player, "tpa.none");
+                return;
+            }
+            dev.ninetwofive.basics.gui.PagedMenu.open(player, msg.get("gui.tpa-title", p("count", from.size())), from,
+                    requester -> {
+                        Request r = requests.getOrDefault(player.getUniqueId(), new LinkedHashMap<>()).get(requester.getUniqueId());
+                        long left = r == null ? 0 : Math.max(0, (r.expiresAt - System.currentTimeMillis()) / 1000);
+                        org.bukkit.inventory.ItemStack head = new org.bukkit.inventory.ItemStack(org.bukkit.Material.PLAYER_HEAD);
+                        head.editMeta(org.bukkit.inventory.meta.SkullMeta.class, m -> m.setOwningPlayer(requester));
+                        var icon = dev.ninetwofive.basics.gui.Menu.icon(org.bukkit.Material.PLAYER_HEAD,
+                                msg.get("gui.tpa-name", p("name", requester.getName())),
+                                msg.lore(r != null && r.here ? "gui.tpa-lore-here" : "gui.tpa-lore", p("seconds", left)));
+                        head.editMeta(m -> {
+                            m.displayName(icon.getItemMeta().displayName());
+                            m.lore(icon.getItemMeta().lore());
+                        });
+                        return head;
+                    },
+                    (requester, click) -> {
+                        player.closeInventory();
+                        player.performCommand((click.isRightClick() ? "tpdeny " : "tpaccept ") + requester.getName());
+                    }, 0);
         }
     }
 

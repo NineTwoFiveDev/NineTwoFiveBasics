@@ -66,6 +66,7 @@ msg:
   from: '<gray>[<white><name></white> → <white>me</white>]</gray> <message>'
   spy: '<dark_gray>[spy] <from> → <to>: <message>'
   no-reply: '<prefix><red>You have nobody to reply to.'
+  target-afk: '<prefix><gray><white><name></white> is AFK and may not reply right away.'
 
 ignore:
   added: '<prefix><gray>You are now ignoring <white><name></white>.'
@@ -164,3 +165,50 @@ kit:
   created: '<prefix><green>Kit <white><kit></white> saved with <count> items.'
   deleted: '<prefix><green>Kit <white><kit></white> deleted.'
   empty-inventory: '<prefix><red>Your inventory is empty.'
+
+afk:
+  now-afk: '<gray>* <white><name></white> is now AFK.'
+  back: '<gray>* <white><name></white> is no longer AFK.'
+  kicked: '<red>You were kicked for being AFK too long.'
+
+playtime:
+  loading: '<prefix><gray>Your playtime is still loading. Try again in a moment.'
+  show: '<prefix><white><name></white><gray>: <white><active></white> active, <white><total></white> total.'
+  top-header: '<prefix><gold>Most active players'
+  top-line: '<gray><rank>. <white><name></white> <dark_gray>-</dark_gray> <white><time>'
+
+gui:
+  homes-title: '<dark_gray>Homes (<count>/<limit>)'
+  home-name: '<gold><home>'
+  home-lore:
+    - '<gray><world> <x>, <y>, <z>'
+    - ''
+    - '<yellow>Click</yellow> <gray>to teleport'
+    - '<red>Shift + right-click</red> <gray>to delete'
+  warps-title: '<dark_gray>Warps (<count>)'
+  warp-name: '<aqua><warp>'
+  warp-lore:
+    - '<gray><world>'
+    - ''
+    - '<yellow>Click</yellow> <gray>to warp'
+  kits-title: '<dark_gray>Kits'
+  kit-name: '<gold><kit>'
+  kit-lore:
+    - '<gray><count> items'
+  kit-ready: '<green>Click to claim'
+  kit-cooldown: '<red>Available in <time>'
+  kit-claimed: '<red>Already claimed'
+  tpa-title: '<dark_gray>Teleport requests (<count>)'
+  tpa-name: '<white><name>'
+  tpa-lore:
+    - '<gray>Wants to teleport to you'
+    - '<dark_gray>Expires in <seconds>s'
+    - ''
+    - '<green>Left-click</green> <gray>to accept'
+    - '<red>Right-click</red> <gray>to deny'
+  tpa-lore-here:
+    - '<gray>Wants you to teleport to them'
+    - '<dark_gray>Expires in <seconds>s'
+    - ''
+    - '<green>Left-click</green> <gray>to accept'
+    - '<red>Right-click</red> <gray>to deny'

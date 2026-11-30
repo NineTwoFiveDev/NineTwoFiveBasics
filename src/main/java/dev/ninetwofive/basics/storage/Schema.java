@@ -33,6 +33,11 @@ public final class Schema {
                     + "uuid CHAR(36) NOT NULL, ignored CHAR(36) NOT NULL, PRIMARY KEY (uuid, ignored))");
             s.execute("CREATE TABLE IF NOT EXISTS basics_kit_usage ("
                     + "uuid CHAR(36) NOT NULL, kit VARCHAR(32) NOT NULL, used_at BIGINT NOT NULL, PRIMARY KEY (uuid, kit))");
+            s.execute("CREATE TABLE IF NOT EXISTS basics_playtime ("
+                    + "uuid CHAR(36) NOT NULL PRIMARY KEY, total_seconds BIGINT NOT NULL DEFAULT 0, "
+                    + "active_seconds BIGINT NOT NULL DEFAULT 0)");
+            s.execute("CREATE TABLE IF NOT EXISTS basics_playtime_rewards ("
+                    + "uuid CHAR(36) NOT NULL, reward VARCHAR(32) NOT NULL, times BIGINT NOT NULL, PRIMARY KEY (uuid, reward))");
         }
     }
 }

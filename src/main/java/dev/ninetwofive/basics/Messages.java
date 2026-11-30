@@ -56,6 +56,16 @@ public final class Messages {
         return MM.deserialize(raw, TagResolver.resolver(prefix, TagResolver.resolver(placeholders)));
     }
 
+    /** One component per line, for item lore. */
+    public @NotNull List<Component> lore(@NotNull String key, @NotNull TagResolver... placeholders) {
+        String raw = strings.get(key);
+        if (raw == null || raw.isEmpty()) {
+            return List.of();
+        }
+        TagResolver all = TagResolver.resolver(prefix, TagResolver.resolver(placeholders));
+        return java.util.Arrays.stream(raw.split("\n")).map(line -> MM.deserialize(line, all)).toList();
+    }
+
     public void send(@NotNull Audience to, @NotNull String key, @NotNull TagResolver... placeholders) {
         String raw = strings.get(key);
         if (raw != null && raw.isEmpty()) {

@@ -16,6 +16,9 @@ dependencies:
     NineTwoFiveBanking:
       load: BEFORE
       required: false
+    ClaimMe:
+      load: BEFORE
+      required: false
 
 permissions:
   basics.player:
@@ -41,6 +44,9 @@ permissions:
       basics.rules: true
       basics.hat: true
       basics.kits.starter: true
+      basics.afk: true
+      basics.playtime: true
+      basics.playtime.top: true
   basics.spawn:
     default: true
   basics.home:
@@ -82,6 +88,8 @@ permissions:
     default: op
     children:
       basics.player: true
+      basics.playtime.others: true
+      basics.afk.kick-exempt: true
       basics.spawn.others: true
       basics.setspawn: true
       basics.home.others: true
@@ -249,4 +257,17 @@ permissions:
   basics.warps.*:
     default: op
   basics.admin:
+    default: op
+  basics.afk:
+    default: true
+  basics.playtime:
+    default: true
+  basics.playtime.top:
+    default: true
+  basics.playtime.others:
+    default: op
+  basics.afk.exempt:
+    description: Never marked AFK automatically. Not part of basics.staff.
+    default: false
+  basics.afk.kick-exempt:
     default: op

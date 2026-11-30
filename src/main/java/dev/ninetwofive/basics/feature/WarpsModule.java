@@ -97,11 +97,32 @@ public final class WarpsModule implements Module {
 
     private void listWarps(CommandSender sender) {
         List<String> names = usable(sender, "");
+        if (sender instanceof Player player && plugin.guiEnabled() && !names.isEmpty()) {
+            openGui(player, names);
+            return;
+        }
         if (names.isEmpty()) {
             plugin.messages().send(sender, "warp.none");
         } else {
             plugin.messages().send(sender, "warp.list", p("count", names.size()), p("warps", String.join(", ", names)));
         }
+    }
+
+    private void openGui(Player player, List<String> names) {
+        var msg = plugin.messages();
+        var icons = plugin.getConfig().getConfigurationSection("warps.icons");
+        dev.ninetwofive.basics.gui.PagedMenu.open(player, msg.get("gui.warps-title", p("count", names.size())), names,
+                name -> {
+                    org.bukkit.Material icon = icons == null ? null : org.bukkit.Material.matchMaterial(icons.getString(name, ""));
+                    Position pos = plugin.locations().get(KIND, name);
+                    return dev.ninetwofive.basics.gui.Menu.icon(icon == null || !icon.isItem() ? org.bukkit.Material.ENDER_PEARL : icon,
+                            msg.get("gui.warp-name", p("warp", name)),
+                            msg.lore("gui.warp-lore", p("world", pos == null ? "?" : pos.world())));
+                },
+                (name, click) -> {
+                    player.closeInventory();
+                    player.performCommand("warp " + name);
+                }, 0);
     }
 
     private final class WarpsCmd extends Cmd {

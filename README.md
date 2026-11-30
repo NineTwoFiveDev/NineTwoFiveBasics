@@ -10,8 +10,11 @@ come from NineTwoFiveBanking.
 ./gradlew build
 ```
 
-The plugin jar is `build/libs/NineTwoFiveBasics-<version>.jar`. Optional: LuckPerms (chat prefixes and suffixes) and
-PlaceholderAPI (`<papi:...>` tags in the chat format).
+The plugin jar is `build/libs/NineTwoFiveBasics-<version>.jar`. Optional: LuckPerms (chat prefixes and suffixes),
+PlaceholderAPI (`<papi:...>` tags in the chat format) and NineTwoFiveBanking (playtime money rewards).
+
+The NineTwoFiveBanking and ClaimMe APIs are copied as source under `src/bankingApi` and `src/claimmeApi`, because
+those plugins are not on a Maven repository. They are compile-only and never shaded.
 
 ## Why it is lighter
 
@@ -40,7 +43,12 @@ PlaceholderAPI (`<papi:...>` tags in the chat format).
 | admin | `/fly`, `/gamemode` (`/gmc` `/gms` `/gma` `/gmsp`), `/heal`, `/feed`, `/god`, `/speed`, `/tp`, `/tphere`, `/invsee`, `/enderchest`, `/hat`, `/workbench`, `/seen`, `/list`, `/broadcast`, `/motd`, `/rules` |
 | moderation | `/kick`, `/ban`, `/tempban`, `/unban`, `/mute [duration]`, `/tempmute`, `/unmute`, `/vanish` |
 | kits | `/kit [name] [player]`, `/createkit <name> [cooldown]`, `/delkit <name>` |
+| afk | `/afk`; automatic AFK that ignores AFK pools and water streams, AFK tag in the tab list, optional kick |
+| playtime | `/playtime [player]`, `/playtimetop`; total and active time, rewards paid through NineTwoFiveBanking |
 | core | `/basics reload`, `/basics version` |
+
+Menus: `/homes`, `/warps`, `/kit` and `/tparequests` open a chest menu for players (`gui.enabled`). Names in chat show a
+hover card (playtime, first join, world) and click to `/msg`.
 
 Durations look like `30m`, `12h`, `7d` or `1d12h`.
 

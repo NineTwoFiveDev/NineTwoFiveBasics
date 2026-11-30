@@ -16,7 +16,23 @@ java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
 }
 
+/**
+ * Public APIs of the user's own plugins, copied as source because they are not on a Maven repository:
+ * NineTwoFiveBanking 1.0.0 (api module, commit 96f6eaf) and ClaimMe 1.1.0 (API version 2). The plugin compiles
+ * against these copies; the installed plugins provide the classes at runtime. They are never shaded.
+ */
+val bankingApi: SourceSet = sourceSets.create("bankingApi")
+val claimMeApi: SourceSet = sourceSets.create("claimmeApi")
+
 dependencies {
+    "bankingApiCompileOnly"("io.papermc.paper:paper-api:$minecraftVersion-R0.1-SNAPSHOT")
+    "bankingApiCompileOnly"("org.jetbrains:annotations:26.0.2")
+    "claimmeApiCompileOnly"("io.papermc.paper:paper-api:$minecraftVersion-R0.1-SNAPSHOT")
+    "claimmeApiCompileOnly"("org.jetbrains:annotations:26.0.2")
+    compileOnly(bankingApi.output)
+    compileOnly(claimMeApi.output)
+    testImplementation(bankingApi.output)
+
     // Provided by Paper at runtime. Includes Adventure, MiniMessage and Brigadier.
     compileOnly("io.papermc.paper:paper-api:$minecraftVersion-R0.1-SNAPSHOT")
     compileOnly("org.jetbrains:annotations:26.0.2")
