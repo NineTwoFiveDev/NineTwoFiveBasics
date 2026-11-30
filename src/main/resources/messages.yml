@@ -1,0 +1,166 @@
+# MiniMessage format: https://docs.advntr.dev/minimessage/format.html
+# Set any message to '' to turn it off. <prefix> inserts the prefix below.
+prefix: '<dark_gray>[<gold>Basics</gold>]</dark_gray> '
+
+error:
+  players-only: '<prefix><red>Only players can do that.'
+  no-permission: '<prefix><red>You don''t have permission to do that.'
+  player-not-found: '<prefix><red>Player <white><name></white> was not found.'
+  usage: '<prefix><red>Usage: <white><usage>'
+  world-missing: '<prefix><red>World <white><world></white> isn''t loaded.'
+  bad-duration: '<prefix><red><white><input></white> isn''t a valid duration. Try 30m, 12h, 7d or 1d12h.'
+  data-load-failed: '<red>Your player data couldn''t be loaded. Please try again in a moment.'
+
+admin:
+  reloaded: '<prefix><green>Configuration and messages reloaded. Module switches apply after a restart.'
+  version: '<prefix><gray>NineTwoFiveBasics <white><version></white>. Modules: <white><modules>'
+
+teleport:
+  warmup: '<prefix><gray>Teleporting in <white><seconds></white>s. Don''t move.'
+  cancelled-move: '<prefix><red>Teleport cancelled because you moved.'
+  cancelled-damage: '<prefix><red>Teleport cancelled because you took damage.'
+  failed: '<prefix><red>Teleport failed.'
+
+spawn:
+  not-set: '<prefix><red>The spawn hasn''t been set yet.'
+  set: '<prefix><green>Spawn set to your location.'
+  teleported: '<prefix><gray>Teleported to spawn.'
+  teleported-other: '<prefix><gray>Sent <white><name></white> to spawn.'
+
+home:
+  none: '<prefix><gray>You have no homes. Use <white>/sethome [name]</white>.'
+  list: '<prefix><gray>Homes (<white><count></white>): <white><homes>'
+  limit-info: '<prefix><gray>Using <white><count></white> of <white><limit></white> homes.'
+  set: '<prefix><green>Home <white><home></white> set.'
+  deleted: '<prefix><green>Home <white><home></white> deleted.'
+  not-found: '<prefix><red>No home named <white><home></white>.'
+  limit: '<prefix><red>You can only have <white><limit></white> homes. Delete one first.'
+  teleported: '<prefix><gray>Teleported to <white><home></white>.'
+
+warp:
+  none: '<prefix><gray>There are no warps.'
+  list: '<prefix><gray>Warps (<white><count></white>): <white><warps>'
+  set: '<prefix><green>Warp <white><warp></white> set.'
+  deleted: '<prefix><green>Warp <white><warp></white> deleted.'
+  not-found: '<prefix><red>No warp named <white><warp></white>.'
+  teleported: '<prefix><gray>Warped to <white><warp></white>.'
+
+back:
+  none: '<prefix><red>There''s nowhere to go back to.'
+  teleported: '<prefix><gray>Returned to your previous location.'
+
+tpa:
+  self: '<prefix><red>You can''t send a request to yourself.'
+  sent: '<prefix><gray>Request sent to <white><name></white>.'
+  received: '<prefix><white><name></white> <gray>wants to teleport to you. <green><click:run_command:/tpaccept <name>>[Accept]</click></green> <red><click:run_command:/tpdeny <name>>[Deny]</click></red> <dark_gray>(<seconds>s)'
+  received-here: '<prefix><white><name></white> <gray>wants you to teleport to them. <green><click:run_command:/tpaccept <name>>[Accept]</click></green> <red><click:run_command:/tpdeny <name>>[Deny]</click></red> <dark_gray>(<seconds>s)'
+  none: '<prefix><red>You have no pending teleport requests.'
+  accepted: '<prefix><green>Accepted <white><name></white>''s request.'
+  accepted-by: '<prefix><green><white><name></white> accepted your request.'
+  denied: '<prefix><gray>Denied <white><name></white>''s request.'
+  denied-by: '<prefix><red><white><name></white> denied your request.'
+  cancelled: '<prefix><gray>Your teleport requests were cancelled.'
+
+msg:
+  to: '<gray>[<white>me</white> → <white><name></white>]</gray> <message>'
+  from: '<gray>[<white><name></white> → <white>me</white>]</gray> <message>'
+  spy: '<dark_gray>[spy] <from> → <to>: <message>'
+  no-reply: '<prefix><red>You have nobody to reply to.'
+
+ignore:
+  added: '<prefix><gray>You are now ignoring <white><name></white>.'
+  removed: '<prefix><gray>You are no longer ignoring <white><name></white>.'
+  list: '<prefix><gray>Ignored: <white><names>'
+  none: '<prefix><gray>You aren''t ignoring anyone.'
+  self: '<prefix><red>You can''t ignore yourself.'
+  exempt: '<prefix><red><white><name></white> can''t be ignored.'
+
+socialspy:
+  enabled: '<prefix><green>Social spy enabled.'
+  disabled: '<prefix><gray>Social spy disabled.'
+
+mute:
+  you-are-muted: '<prefix><red>You are muted.'
+  muted-notice: '<prefix><red>You have been muted (<duration>). Reason: <white><reason>'
+  unmuted-notice: '<prefix><green>You are no longer muted.'
+
+moderation:
+  exempt: '<prefix><red><white><name></white> can''t be punished.'
+  kick-screen: '<red>You were kicked.<newline><gray>Reason: <white><reason>'
+  ban-screen: '<red>You are banned (<duration>).<newline><gray>Reason: <white><reason>'
+  kicked: '<prefix><white><actor></white> <gray>kicked <white><name></white>: <reason>'
+  banned: '<prefix><white><actor></white> <gray>banned <white><name></white> (<duration>): <reason>'
+  unbanned: '<prefix><white><actor></white> <gray>unbanned <white><name></white>.'
+  muted: '<prefix><white><actor></white> <gray>muted <white><name></white> (<duration>): <reason>'
+  unmuted: '<prefix><white><actor></white> <gray>unmuted <white><name></white>.'
+  not-banned: '<prefix><red><white><name></white> isn''t banned.'
+
+vanish:
+  enabled: '<prefix><gray>You are now <white>vanished</white>.'
+  disabled: '<prefix><gray>You are now <white>visible</white>.'
+  enabled-other: '<prefix><gray><white><name></white> is now vanished.'
+  disabled-other: '<prefix><gray><white><name></white> is now visible.'
+
+fly:
+  enabled: '<prefix><gray>Flight <green>enabled</green>.'
+  disabled: '<prefix><gray>Flight <red>disabled</red>.'
+  enabled-other: '<prefix><gray>Flight enabled for <white><name></white>.'
+  disabled-other: '<prefix><gray>Flight disabled for <white><name></white>.'
+
+god:
+  enabled: '<prefix><gray>God mode <green>enabled</green>.'
+  disabled: '<prefix><gray>God mode <red>disabled</red>.'
+  enabled-other: '<prefix><gray>God mode enabled for <white><name></white>.'
+  disabled-other: '<prefix><gray>God mode disabled for <white><name></white>.'
+
+heal:
+  done: '<prefix><green>You have been healed.'
+  done-other: '<prefix><green>Healed <white><name></white>.'
+
+feed:
+  done: '<prefix><green>Your hunger is full.'
+  done-other: '<prefix><green>Fed <white><name></white>.'
+
+gamemode:
+  done: '<prefix><gray>Game mode set to <white><mode></white>.'
+  done-other: '<prefix><gray>Set <white><name></white>''s game mode to <white><mode></white>.'
+
+speed:
+  done: '<prefix><gray>Your <type> speed is now <white><speed></white>.'
+  done-other: '<prefix><gray>Set <white><name></white>''s <type> speed to <white><speed></white>.'
+
+tp:
+  done: '<prefix><gray>Teleported to <white><name></white>.'
+  done-other: '<prefix><gray>Teleported <white><name></white> to <white><target></white>.'
+  done-coords: '<prefix><gray>Teleported to <white><x>, <y>, <z></white>.'
+  here: '<prefix><gray>Teleported <white><name></white> to you.'
+
+hat:
+  empty: '<prefix><red>Hold an item to wear it.'
+  done: '<prefix><gray>Enjoy your new hat.'
+
+seen:
+  online: '<prefix><white><name></white> <gray>is online now.'
+  offline: '<prefix><white><name></white> <gray>was last seen <white><ago></white> ago.'
+
+list:
+  header: '<prefix><gray>Online: <white><count></white>/<white><max></white>'
+  players: '<white><players>'
+
+broadcast:
+  format: '<dark_gray>[<red>Broadcast</red>]</dark_gray> <message>'
+
+text:
+  empty: '<prefix><gray>Nothing set for /<name> yet.'
+
+kit:
+  list: '<prefix><gray>Kits: <white><kits>'
+  none: '<prefix><gray>No kits are available to you.'
+  not-found: '<prefix><red>No kit named <white><kit></white>.'
+  once: '<prefix><red>You''ve already claimed <white><kit></white>.'
+  cooldown: '<prefix><red>You can claim <white><kit></white> again in <white><time></white>.'
+  received: '<prefix><green>You received kit <white><kit></white>.'
+  given: '<prefix><green>Gave kit <white><kit></white> to <white><name></white>.'
+  created: '<prefix><green>Kit <white><kit></white> saved with <count> items.'
+  deleted: '<prefix><green>Kit <white><kit></white> deleted.'
+  empty-inventory: '<prefix><red>Your inventory is empty.'

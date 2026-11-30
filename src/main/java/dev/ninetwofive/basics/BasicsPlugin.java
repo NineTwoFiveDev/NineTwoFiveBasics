@@ -1,0 +1,130 @@
+package dev.ninetwofive.basics;
+
+import static dev.ninetwofive.basics.Messages.p;
+
+import dev.ninetwofive.basics.command.Cmd;
+import dev.ninetwofive.basics.command.CommandRegistry;
+import dev.ninetwofive.basics.feature.AdminModule;
+import dev.ninetwofive.basics.feature.BackModule;
+import dev.ninetwofive.basics.feature.ChatModule;
+import dev.ninetwofive.basics.feature.HomesModule;
+import dev.ninetwofive.basics.feature.KitsModule;
+import dev.ninetwofive.basics.feature.MessagingModule;
+import dev.ninetwofive.basics.feature.ModerationModule;
+import dev.ninetwofive.basics.feature.SpawnModule;
+import dev.ninetwofive.basics.feature.TpaModule;
+import dev.ninetwofive.basics.feature.WarpsModule;
+import dev.ninetwofive.basics.module.ModuleManager;
+import dev.ninetwofive.basics.storage.Database;
+import dev.ninetwofive.basics.storage.LocationStore;
+import dev.ninetwofive.basics.storage.Schema;
+import dev.ninetwofive.basics.teleport.TeleportService;
+import dev.ninetwofive.basics.user.UserService;
+import dev.ninetwofive.basics.user.Vanish;
+import java.util.Collection;
+import java.util.List;
+import java.util.Objects;
+import java.util.logging.Level;
+import org.bukkit.command.CommandSender;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.jetbrains.annotations.NotNull;
+
+public final class BasicsPlugin extends JavaPlugin {
+
+    private final Messages messages = new Messages();
+    private final Vanish vanish = new Vanish();
+    private final CommandRegistry commands = new CommandRegistry();
+    private Database database;
+    private LocationStore locations;
+    private UserService users;
+    private TeleportService teleports;
+    private ModuleManager modules;
+
+    @Override
+    public void onEnable() {
+        saveDefaultConfig();
+        messages.load(this);
+        try {
+            database = Database.open(Objects.requireNonNull(getConfig().getConfigurationSection("storage"),
+                    "config.yml is missing the storage section"), getDataFolder());
+            database.run(c -> {
+                Schema.create(c, database.isSqlite());
+                return null;
+            }).join();
+            locations = new LocationStore(database);
+            locations.load();
+        } catch (RuntimeException e) {
+            getLogger().log(Level.SEVERE, "Could not open storage; disabling NineTwoFiveBasics", e);
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        users = new UserService(this, database, messages);
+        teleports = new TeleportService(this, messages);
+        getServer().getPluginManager().registerEvents(users, this);
+        getServer().getPluginManager().registerEvents(teleports, this);
+
+        modules = new ModuleManager(this);
+        modules.register("spawn", () -> new SpawnModule(this));
+        modules.register("homes", () -> new HomesModule(this));
+        modules.register("warps", () -> new WarpsModule(this));
+        modules.register("tpa", () -> new TpaModule(this));
+        modules.register("back", () -> new BackModule(this));
+        modules.register("messaging", () -> new MessagingModule(this));
+        modules.register("chat", () -> new ChatModule(this));
+        modules.register("admin", () -> new AdminModule(this));
+        modules.register("moderation", () -> new ModerationModule(this));
+        modules.register("kits", () -> new KitsModule(this));
+        commands.add(new BasicsCmd());
+        commands.install(this);
+
+        getLogger().info("Enabled " + modules.enabled().size() + " modules and " + commands.size() + " commands ("
+                + (database.isSqlite() ? "SQLite" : "MySQL") + ")");
+    }
+
+    @Override
+    public void onDisable() {
+        if (teleports != null) {
+            teleports.shutdown();
+        }
+        if (modules != null) {
+            modules.disableAll();
+        }
+        if (database != null) {
+            database.close(); // waits for queued writes
+        }
+    }
+
+    public @NotNull Messages messages() { return messages; }
+    public @NotNull Vanish vanish() { return vanish; }
+    public @NotNull CommandRegistry commands() { return commands; }
+    public @NotNull Database database() { return database; }
+    public @NotNull LocationStore locations() { return locations; }
+    public @NotNull UserService users() { return users; }
+    public @NotNull TeleportService teleports() { return teleports; }
+
+    private final class BasicsCmd extends Cmd {
+        BasicsCmd() {
+            super(BasicsPlugin.this, "basics", "basics.admin", "NineTwoFiveBasics admin commands.", "ntfb");
+        }
+
+        @Override
+        protected void run(@NotNull CommandSender sender, @NotNull String @NotNull [] args) {
+            if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
+                reloadConfig();
+                messages.load(BasicsPlugin.this);
+                teleports.reload();
+                locations.load();
+                msg.send(sender, "admin.reloaded");
+                return;
+            }
+            msg.send(sender, "admin.version", p("version", getPluginMeta().getVersion()),
+                    p("modules", String.join(", ", modules.enabled().stream().map(m -> m.id()).toList())));
+        }
+
+        @Override
+        protected @NotNull Collection<String> complete(@NotNull CommandSender sender, @NotNull String @NotNull [] args) {
+            return args.length == 1 ? filter(List.of("reload", "version"), args[0]) : List.of();
+        }
+    }
+}
