@@ -46,6 +46,8 @@ those plugins are not on a Maven repository. They are compile-only and never sha
 | afk | `/afk`; automatic AFK that ignores AFK pools and water streams, AFK tag in the tab list, optional kick |
 | playtime | `/playtime [player]`, `/playtimetop`; total and active time, rewards paid through NineTwoFiveBanking |
 | claims | Only with ClaimMe: `/home`, `/sethome` and `/tpa` respect claim trust; claim warps with `/claimwarp`, `/setclaimwarp <name> [public\|private]`, `/delclaimwarp` |
+| staff | `/warn`, `/note`, `/notes`, `/delnote`, `/history`, `/punish <player>` (menu with preset reasons from config) |
+| discord | Posts warns, kicks, bans and mutes to a Discord webhook (`discord.webhook-url`) |
 | core | `/basics reload`, `/basics version` |
 
 Menus: `/homes`, `/warps`, `/kit` and `/tparequests` open a chest menu for players (`gui.enabled`). Names in chat show a

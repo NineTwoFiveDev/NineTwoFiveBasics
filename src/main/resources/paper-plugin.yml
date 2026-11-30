@@ -93,6 +93,10 @@ permissions:
       basics.playtime.others: true
       basics.afk.kick-exempt: true
       basics.claims.bypass: true
+      basics.warn: true
+      basics.notes: true
+      basics.history: true
+      basics.punish: true
       basics.claimwarp.unlimited: true
       basics.spawn.others: true
       basics.setspawn: true
@@ -282,4 +286,12 @@ permissions:
   basics.claims.bypass:
     default: op
   basics.claimwarp.unlimited:
+    default: op
+  basics.warn:
+    default: op
+  basics.notes:
+    default: op
+  basics.history:
+    default: op
+  basics.punish:
     default: op

@@ -216,6 +216,16 @@ gui:
     - '<gray><world> <dark_gray>(trusted only)'
     - ''
     - '<yellow>Click</yellow> <gray>to warp'
+  punish-title: '<dark_gray>Punish <name>'
+  punish-head: '<white><name>'
+  punish-head-lore:
+    - '<gray>Last <count> entries:'
+  punish-preset-lore:
+    - '<gray>Action: <white><action>'
+    - '<gray>Length: <white><duration>'
+    - '<gray>Reason: <white><reason>'
+    - ''
+    - '<yellow>Click</yellow> <gray>to apply'
   tpa-lore-here:
     - '<gray>Wants you to teleport to them'
     - '<dark_gray>Expires in <seconds>s'
@@ -237,3 +247,15 @@ claims:
   warp-set: '<prefix><green>Public claim warp <white><warp></white> set in <white><claim></white>.'
   warp-set-private: '<prefix><green>Trusted-only claim warp <white><warp></white> set in <white><claim></white>.'
   warp-deleted: '<prefix><green>Claim warp <white><warp></white> deleted.'
+
+staff:
+  warned: '<prefix><gray>Warned <white><name></white>: <reason>'
+  warned-notice: '<prefix><red>You were warned by <white><actor></white>: <white><reason>'
+  note-added: '<prefix><green>Note added to <white><name></white>.'
+  note-deleted: '<prefix><green>Note #<id> deleted.'
+  note-not-found: '<prefix><red>No note #<id>.'
+  notes-header: '<prefix><gold>Notes for <white><name></white>'
+  history-header: '<prefix><gold>History for <white><name></white> <gray>(latest <count>)'
+  history-empty: '<gray>  Nothing recorded.'
+  history-line: '<dark_gray>#<id></dark_gray> <gray><date></gray> <white><kind></white> <gray><reason></gray> <dark_gray>by <actor> <expires>'
+  no-presets: '<prefix><red>No punish presets are configured (staff.presets in config.yml).'

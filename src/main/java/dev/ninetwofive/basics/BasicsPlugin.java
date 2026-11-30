@@ -37,6 +37,7 @@ public final class BasicsPlugin extends JavaPlugin {
     private Database database;
     private LocationStore locations;
     private UserService users;
+    private dev.ninetwofive.basics.storage.History history;
     private TeleportService teleports;
     private ModuleManager modules;
     private volatile java.util.function.Predicate<java.util.UUID> afkCheck = id -> false;
@@ -63,6 +64,7 @@ public final class BasicsPlugin extends JavaPlugin {
         }
 
         users = new UserService(this, database, messages);
+        history = new dev.ninetwofive.basics.storage.History(database);
         teleports = new TeleportService(this, messages);
         getServer().getPluginManager().registerEvents(users, this);
         getServer().getPluginManager().registerEvents(teleports, this);
@@ -81,6 +83,8 @@ public final class BasicsPlugin extends JavaPlugin {
         modules.register("kits", () -> new KitsModule(this));
         modules.register("afk", () -> new dev.ninetwofive.basics.feature.AfkModule(this));
         modules.register("playtime", () -> new dev.ninetwofive.basics.feature.PlaytimeModule(this));
+        modules.register("staff", () -> new dev.ninetwofive.basics.feature.StaffModule(this));
+        modules.register("discord", () -> new dev.ninetwofive.basics.feature.DiscordModule(this));
         if (getServer().getPluginManager().isPluginEnabled("ClaimMe")) {
             modules.register("claims", () -> new dev.ninetwofive.basics.feature.ClaimsModule(this));
         }
@@ -110,6 +114,7 @@ public final class BasicsPlugin extends JavaPlugin {
     public @NotNull Database database() { return database; }
     public @NotNull LocationStore locations() { return locations; }
     public @NotNull UserService users() { return users; }
+    public @NotNull dev.ninetwofive.basics.storage.History history() { return history; }
     public @NotNull TeleportService teleports() { return teleports; }
 
     /** Whether list commands (/homes, /warps, /kit, /tparequests) open a menu for players. */
