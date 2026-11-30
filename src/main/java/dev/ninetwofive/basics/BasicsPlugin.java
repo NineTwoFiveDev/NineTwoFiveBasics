@@ -33,7 +33,8 @@ public final class BasicsPlugin extends JavaPlugin {
 
     private final Messages messages = new Messages();
     private final Vanish vanish = new Vanish();
-    private final CommandRegistry commands = new CommandRegistry();
+    private final dev.ninetwofive.basics.perf.Timings timings = new dev.ninetwofive.basics.perf.Timings();
+    private final CommandRegistry commands = new CommandRegistry(timings);
     private Database database;
     private LocationStore locations;
     private UserService users;
@@ -66,9 +67,10 @@ public final class BasicsPlugin extends JavaPlugin {
         users = new UserService(this, database, messages);
         history = new dev.ninetwofive.basics.storage.History(database);
         teleports = new TeleportService(this, messages);
-        getServer().getPluginManager().registerEvents(users, this);
-        getServer().getPluginManager().registerEvents(teleports, this);
-        getServer().getPluginManager().registerEvents(new dev.ninetwofive.basics.gui.MenuListener(), this);
+        database.timeWith(timings.bucket("storage (off-thread)"));
+        listen("core", users);
+        listen("teleport", teleports);
+        listen("gui", new dev.ninetwofive.basics.gui.MenuListener());
 
         modules = new ModuleManager(this);
         modules.register("spawn", () -> new SpawnModule(this));
@@ -111,6 +113,18 @@ public final class BasicsPlugin extends JavaPlugin {
     public @NotNull Messages messages() { return messages; }
     public @NotNull Vanish vanish() { return vanish; }
     public @NotNull CommandRegistry commands() { return commands; }
+    public @NotNull dev.ninetwofive.basics.perf.Timings timings() { return timings; }
+    public @NotNull ModuleManager modules() { return modules; }
+
+    /** Registers a listener whose handlers are timed under {@code module} in /basics perf. */
+    public void listen(@NotNull String module, @NotNull org.bukkit.event.Listener listener) {
+        timings.register(this, module, listener);
+    }
+
+    /** Wraps a repeating task so it is timed under {@code module} in /basics perf. */
+    public @NotNull Runnable timed(@NotNull String module, @NotNull Runnable task) {
+        return timings.timed(module, task);
+    }
     public @NotNull Database database() { return database; }
     public @NotNull LocationStore locations() { return locations; }
     public @NotNull UserService users() { return users; }
@@ -149,11 +163,29 @@ public final class BasicsPlugin extends JavaPlugin {
 
         @Override
         protected void run(@NotNull CommandSender sender, @NotNull String @NotNull [] args) {
+            if (args.length >= 1 && args[0].equalsIgnoreCase("perf")) {
+                if (args.length == 2 && args[1].equalsIgnoreCase("reset")) {
+                    timings.reset();
+                    msg.send(sender, "perf.reset");
+                } else {
+                    dev.ninetwofive.basics.perf.PerfPanel.show(BasicsPlugin.this, sender);
+                }
+                return;
+            }
+            if (args.length >= 1 && args[0].equalsIgnoreCase("import")) {
+                if (args.length != 2 || !args[1].equalsIgnoreCase("essentials")) {
+                    usage(sender, "import essentials");
+                    return;
+                }
+                new dev.ninetwofive.basics.migrate.EssentialsImporter(BasicsPlugin.this).run(sender);
+                return;
+            }
             if (args.length == 1 && args[0].equalsIgnoreCase("reload")) {
                 reloadConfig();
                 messages.load(BasicsPlugin.this);
                 teleports.reload();
                 locations.load();
+                modules.reloadAll();
                 msg.send(sender, "admin.reloaded");
                 return;
             }
@@ -163,7 +195,11 @@ public final class BasicsPlugin extends JavaPlugin {
 
         @Override
         protected @NotNull Collection<String> complete(@NotNull CommandSender sender, @NotNull String @NotNull [] args) {
-            return args.length == 1 ? filter(List.of("reload", "version"), args[0]) : List.of();
+            if (args.length == 2) {
+                return args[0].equalsIgnoreCase("perf") ? filter(List.of("reset"), args[1])
+                        : args[0].equalsIgnoreCase("import") ? filter(List.of("essentials"), args[1]) : List.of();
+            }
+            return args.length == 1 ? filter(List.of("reload", "version", "perf", "import"), args[0]) : List.of();
         }
     }
 }

@@ -58,6 +58,11 @@ public final class KitsModule implements Module {
         plugin.commands().add(new KitCmd(), new CreateKitCmd(), new DelKitCmd());
     }
 
+    @Override
+    public void reload() {
+        load();
+    }
+
     private void load() {
         kits.clear();
         YamlConfiguration yml = YamlConfiguration.loadConfiguration(file);

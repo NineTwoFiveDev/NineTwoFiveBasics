@@ -259,3 +259,32 @@ staff:
   history-empty: '<gray>  Nothing recorded.'
   history-line: '<dark_gray>#<id></dark_gray> <gray><date></gray> <white><kind></white> <gray><reason></gray> <dark_gray>by <actor> <expires>'
   no-presets: '<prefix><red>No punish presets are configured (staff.presets in config.yml).'
+
+perf:
+  title: '<dark_gray>NineTwoFiveBasics performance'
+  server-name: '<gold>Server'
+  server-lore:
+    - '<gray>TPS: <white><tps>'
+    - '<gray>MSPT: <white><mspt> ms'
+    - '<gray>Measuring for <white><minutes></white> min'
+  module-name: '<white><name>'
+  module-lore:
+    - '<gray>Calls: <white><calls>'
+    - '<gray>Total: <white><total> ms'
+    - '<gray>Average: <white><avg> µs'
+    - '<gray>Slowest: <white><max> ms'
+    - '<gray>Per tick: <white><pertick> ms'
+  reset-name: '<red>Reset timings'
+  reset-lore:
+    - '<gray>Start measuring from zero'
+  header: '<prefix><gold>Performance <gray>(TPS <white><tps></white>, MSPT <white><mspt></white>, <minutes> min)'
+  line: '<white><name></white> <gray>calls <white><calls></white>, total <white><total>ms</white>, avg <white><avg>µs</white>, max <white><max>ms</white>, <white><pertick></white> ms/tick'
+  reset: '<prefix><green>Timings reset.'
+
+import:
+  no-folder: '<prefix><red>No EssentialsX folder found at <white><path></white>.'
+  started: '<prefix><gray>Importing EssentialsX data in the background...'
+  done: '<prefix><green>Imported <white><players></white> players, <white><homes></white> homes, <white><warps></white> warps, <white><kits></white> kits. Spawn: <white><spawn></white>.'
+  kit-warning: '<prefix><yellow><count> kit item lines had enchantments or names in Essentials'' text format and were imported as plain items. Recreate those with /createkit.'
+  rejoin: '<prefix><gray>Players who are online now will see their imported homes after they rejoin.'
+  failed: '<prefix><red>Import failed: <white><error></white>. See the console.'

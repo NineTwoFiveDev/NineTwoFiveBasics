@@ -85,12 +85,12 @@ public final class PlaytimeModule implements Module, Listener {
         for (Player p : Bukkit.getOnlinePlayers()) {
             begin(p.getUniqueId());
         }
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
         plugin.setPlaytimeLookup(this::activeSeconds);
         plugin.commands().add(new PlaytimeCmd(), new PlaytimeTopCmd());
-        accountTask = Bukkit.getScheduler().runTaskTimer(plugin, this::accountAll, 1200, 1200);
+        accountTask = Bukkit.getScheduler().runTaskTimer(plugin, plugin.timed(id(), this::accountAll), 1200, 1200);
         long saveTicks = Math.max(1, plugin.getConfig().getLong("playtime.save-minutes", 5)) * 1200L;
-        saveTask = Bukkit.getScheduler().runTaskTimer(plugin, this::saveAll, saveTicks, saveTicks);
+        saveTask = Bukkit.getScheduler().runTaskTimer(plugin, plugin.timed(id(), this::saveAll), saveTicks, saveTicks);
     }
 
     @Override

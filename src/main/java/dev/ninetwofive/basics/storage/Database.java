@@ -26,6 +26,7 @@ public final class Database implements AutoCloseable {
     private final HikariDataSource dataSource;
     private final ExecutorService executor;
     private final boolean sqlite;
+    private volatile dev.ninetwofive.basics.perf.Timings.Bucket timing;
 
     private Database(HikariDataSource dataSource, int threads, boolean sqlite) {
         this.dataSource = dataSource;
@@ -65,16 +66,26 @@ public final class Database implements AutoCloseable {
         return new Database(dataSource, 1, sqlite);
     }
 
+    public void timeWith(@NotNull dev.ninetwofive.basics.perf.Timings.Bucket bucket) {
+        this.timing = bucket;
+    }
+
     public boolean isSqlite() {
         return sqlite;
     }
 
     public <T> @NotNull CompletableFuture<T> supply(@NotNull SqlFunction<T> work) {
         return CompletableFuture.supplyAsync(() -> {
+            long start = System.nanoTime();
             try (Connection connection = dataSource.getConnection()) {
                 return work.apply(connection);
             } catch (SQLException e) {
                 throw new StorageException(e);
+            } finally {
+                var t = timing;
+                if (t != null) {
+                    t.add(System.nanoTime() - start);
+                }
             }
         }, executor);
     }

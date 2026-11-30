@@ -34,7 +34,7 @@ public final class BackModule implements Module, Listener {
 
     @Override
     public void enable() {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
         plugin.commands().add(new BackCmd());
     }
 

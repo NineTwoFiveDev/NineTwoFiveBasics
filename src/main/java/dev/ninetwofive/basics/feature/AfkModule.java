@@ -73,10 +73,10 @@ public final class AfkModule implements Module, Listener {
         for (Player p : Bukkit.getOnlinePlayers()) {
             track(p);
         }
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
         plugin.setAfkCheck(this::isAfk);
         plugin.commands().add(new AfkCmd());
-        task = Bukkit.getScheduler().runTaskTimer(plugin, this::check, CHECK_TICKS, CHECK_TICKS);
+        task = Bukkit.getScheduler().runTaskTimer(plugin, plugin.timed(id(), this::check), CHECK_TICKS, CHECK_TICKS);
     }
 
     @Override

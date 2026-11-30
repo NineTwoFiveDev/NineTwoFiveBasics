@@ -59,7 +59,7 @@ public final class ChatModule implements Module, Listener {
             luckPerms = LuckPermsMeta.create();
         }
         papi = Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI");
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)

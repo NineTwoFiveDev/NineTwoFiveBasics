@@ -48,7 +48,7 @@ public final class ModerationModule implements Module, Listener {
 
     @Override
     public void enable() {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
         plugin.commands().add(new KickCmd(), new BanCmd("ban", false), new BanCmd("tempban", true), new UnbanCmd(),
                 new MuteCmd("mute", false), new MuteCmd("tempmute", true), new UnmuteCmd(), new VanishCmd());
     }

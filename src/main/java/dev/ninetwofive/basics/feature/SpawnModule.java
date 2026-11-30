@@ -35,7 +35,7 @@ public final class SpawnModule implements Module, Listener {
 
     @Override
     public void enable() {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
         plugin.commands().add(new SpawnCmd(), new SetSpawnCmd());
     }
 

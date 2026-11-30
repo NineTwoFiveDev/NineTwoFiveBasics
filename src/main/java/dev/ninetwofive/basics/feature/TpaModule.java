@@ -42,7 +42,7 @@ public final class TpaModule implements Module, Listener {
 
     @Override
     public void enable() {
-        plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        plugin.listen(id(), this);
         plugin.commands().add(new RequestCmd("tpa", false), new RequestCmd("tpahere", true), new AcceptCmd(true),
                 new AcceptCmd(false), new CancelCmd(), new RequestsCmd());
     }
