@@ -16,3 +16,237 @@ dependencies:
     NineTwoFiveBanking:
       load: BEFORE
       required: false
+
+permissions:
+  basics.player:
+    description: Everyday commands for regular players.
+    default: true
+    children:
+      basics.spawn: true
+      basics.home: true
+      basics.sethome: true
+      basics.delhome: true
+      basics.warp: true
+      basics.tpa: true
+      basics.tpahere: true
+      basics.tpaccept: true
+      basics.tpdeny: true
+      basics.back: true
+      basics.msg: true
+      basics.ignore: true
+      basics.kit: true
+      basics.list: true
+      basics.seen: true
+      basics.motd: true
+      basics.rules: true
+      basics.hat: true
+      basics.kits.starter: true
+  basics.spawn:
+    default: true
+  basics.home:
+    default: true
+  basics.sethome:
+    default: true
+  basics.delhome:
+    default: true
+  basics.warp:
+    default: true
+  basics.tpa:
+    default: true
+  basics.tpahere:
+    default: true
+  basics.tpaccept:
+    default: true
+  basics.tpdeny:
+    default: true
+  basics.back:
+    default: true
+  basics.msg:
+    default: true
+  basics.ignore:
+    default: true
+  basics.kit:
+    default: true
+  basics.list:
+    default: true
+  basics.seen:
+    default: true
+  basics.motd:
+    default: true
+  basics.rules:
+    default: true
+  basics.hat:
+    default: true
+  basics.staff:
+    description: Every NineTwoFiveBasics permission.
+    default: op
+    children:
+      basics.player: true
+      basics.spawn.others: true
+      basics.setspawn: true
+      basics.home.others: true
+      basics.homes.unlimited: true
+      basics.warp.others: true
+      basics.setwarp: true
+      basics.delwarp: true
+      basics.back.ondeath: true
+      basics.teleport.bypass-warmup: true
+      basics.socialspy: true
+      basics.ignore.exempt: true
+      basics.chat.format: true
+      basics.fly: true
+      basics.fly.others: true
+      basics.gamemode: true
+      basics.gamemode.others: true
+      basics.gamemode.survival: true
+      basics.gamemode.creative: true
+      basics.gamemode.adventure: true
+      basics.gamemode.spectator: true
+      basics.heal: true
+      basics.heal.others: true
+      basics.feed: true
+      basics.feed.others: true
+      basics.god: true
+      basics.god.others: true
+      basics.speed: true
+      basics.speed.others: true
+      basics.tp: true
+      basics.tp.others: true
+      basics.tphere: true
+      basics.invsee: true
+      basics.invsee.modify: true
+      basics.enderchest: true
+      basics.enderchest.others: true
+      basics.enderchest.modify: true
+      basics.workbench: true
+      basics.broadcast: true
+      basics.kick: true
+      basics.kick.exempt: true
+      basics.ban: true
+      basics.tempban: true
+      basics.ban.exempt: true
+      basics.unban: true
+      basics.mute: true
+      basics.mute.exempt: true
+      basics.moderation.notify: true
+      basics.vanish: true
+      basics.vanish.others: true
+      basics.vanish.see: true
+      basics.kit.others: true
+      basics.kit.bypass-cooldown: true
+      basics.createkit: true
+      basics.kits.*: true
+      basics.warps.*: true
+      basics.admin: true
+  basics.spawn.others:
+    default: op
+  basics.setspawn:
+    default: op
+  basics.home.others:
+    default: op
+  basics.homes.unlimited:
+    default: op
+  basics.warp.others:
+    default: op
+  basics.setwarp:
+    default: op
+  basics.delwarp:
+    default: op
+  basics.back.ondeath:
+    default: op
+  basics.teleport.bypass-warmup:
+    default: op
+  basics.socialspy:
+    default: op
+  basics.ignore.exempt:
+    default: op
+  basics.chat.format:
+    default: op
+  basics.fly:
+    default: op
+  basics.fly.others:
+    default: op
+  basics.gamemode:
+    default: op
+  basics.gamemode.others:
+    default: op
+  basics.gamemode.survival:
+    default: op
+  basics.gamemode.creative:
+    default: op
+  basics.gamemode.adventure:
+    default: op
+  basics.gamemode.spectator:
+    default: op
+  basics.heal:
+    default: op
+  basics.heal.others:
+    default: op
+  basics.feed:
+    default: op
+  basics.feed.others:
+    default: op
+  basics.god:
+    default: op
+  basics.god.others:
+    default: op
+  basics.speed:
+    default: op
+  basics.speed.others:
+    default: op
+  basics.tp:
+    default: op
+  basics.tp.others:
+    default: op
+  basics.tphere:
+    default: op
+  basics.invsee:
+    default: op
+  basics.invsee.modify:
+    default: op
+  basics.enderchest:
+    default: op
+  basics.enderchest.others:
+    default: op
+  basics.enderchest.modify:
+    default: op
+  basics.workbench:
+    default: op
+  basics.broadcast:
+    default: op
+  basics.kick:
+    default: op
+  basics.kick.exempt:
+    default: op
+  basics.ban:
+    default: op
+  basics.tempban:
+    default: op
+  basics.ban.exempt:
+    default: op
+  basics.unban:
+    default: op
+  basics.mute:
+    default: op
+  basics.mute.exempt:
+    default: op
+  basics.moderation.notify:
+    default: op
+  basics.vanish:
+    default: op
+  basics.vanish.others:
+    default: op
+  basics.vanish.see:
+    default: op
+  basics.kit.others:
+    default: op
+  basics.kit.bypass-cooldown:
+    default: op
+  basics.createkit:
+    default: op
+  basics.kits.*:
+    default: op
+  basics.warps.*:
+    default: op
+  basics.admin:
+    default: op

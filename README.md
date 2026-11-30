@@ -1,4 +1,59 @@
 # NineTwoFiveBasics
 
-Lightweight essentials (homes, warps, teleports, messaging, chat, moderation, kits) for Paper 1.21.11 servers.
-Economy is handled by NineTwoFiveBanking.
+Lightweight essentials for Paper 1.21.11 (Java 21), built as a leaner replacement for EssentialsX, EssentialsX Chat
+and EssentialsX Spawn on ClaimMe servers. Economy is **not** included: `/balance`, `/pay`, `/baltop` and `/eco`
+come from NineTwoFiveBanking.
+
+## Build
+
+```
+./gradlew build
+```
+
+The plugin jar is `build/libs/NineTwoFiveBasics-<version>.jar`. Optional: LuckPerms (chat prefixes and suffixes) and
+PlaceholderAPI (`<papi:...>` tags in the chat format).
+
+## Why it is lighter
+
+- **No database work on the main thread.** Player data loads on the async pre-login thread and stays in memory while the
+  player is online. Every change is written through to SQLite (default) or MySQL on a dedicated storage thread.
+- **Async teleports.** All teleports use Paper's `teleportAsync`, so destination chunks load without stalling the tick.
+- **No per-move listeners.** Teleport warmups are checked by one task every 5 ticks that runs only while a warmup is
+  pending. TPA requests expire lazily with no timer.
+- **Modules you can switch off.** Each feature area is a module in `config.yml`. A disabled module registers no
+  commands, listeners or tasks.
+- **Brigadier commands.** Commands are registered through Paper's lifecycle API, with no command-map reflection, and
+  players only see the commands they have permission for.
+- **Vanilla bans.** Bans go into the server's own ban list, so they work with `/pardon` and survive removing the plugin.
+
+## Modules and commands
+
+| Module | Commands |
+| --- | --- |
+| spawn | `/spawn [player]`, `/setspawn` (also first join, every join and respawn, configurable) |
+| homes | `/home [name]`, `/home <player>:<name>`, `/sethome [name]`, `/delhome [name]`, `/homes` |
+| warps | `/warp <name> [player]`, `/warps`, `/setwarp <name>`, `/delwarp <name>` |
+| tpa | `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, `/tpacancel` |
+| back | `/back` (last teleport, or death point with `basics.back.ondeath`) |
+| messaging | `/msg`, `/r`, `/ignore [player]`, `/socialspy` |
+| chat | Chat format with LuckPerms prefix/suffix and PlaceholderAPI; enforces mutes and ignores |
+| admin | `/fly`, `/gamemode` (`/gmc` `/gms` `/gma` `/gmsp`), `/heal`, `/feed`, `/god`, `/speed`, `/tp`, `/tphere`, `/invsee`, `/enderchest`, `/hat`, `/workbench`, `/seen`, `/list`, `/broadcast`, `/motd`, `/rules` |
+| moderation | `/kick`, `/ban`, `/tempban`, `/unban`, `/mute [duration]`, `/tempmute`, `/unmute`, `/vanish` |
+| kits | `/kit [name] [player]`, `/createkit <name> [cooldown]`, `/delkit <name>` |
+| core | `/basics reload`, `/basics version` |
+
+Durations look like `30m`, `12h`, `7d` or `1d12h`.
+
+## Permissions
+
+- `basics.player` (default: everyone): spawn, homes, warps, tpa, back, msg, ignore, kit, list, seen, motd, rules, hat,
+  and `basics.kits.starter`.
+- `basics.staff` (default: op): everything else.
+- Home limits: `basics.homes.limit.<key>` using the keys under `homes.limits` in `config.yml`, or `basics.homes.unlimited`.
+- Kits: `basics.kits.<name>` or `basics.kits.*`. Warps (if `warps.per-warp-permissions` is on): `basics.warps.<name>`.
+- Each command's own node is `basics.<command>`, and `basics.<command>.others` for acting on another player. Full list in
+  `src/main/resources/paper-plugin.yml`.
+
+## Coming from EssentialsX
+
+Homes, warps and kits are not imported automatically yet. Bans already live in the vanilla ban list, so they carry over.

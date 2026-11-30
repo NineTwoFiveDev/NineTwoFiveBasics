@@ -1,0 +1,11 @@
+# Kits. Permission: basics.kits.<name>. Cooldown in seconds; -1 = once per player; 0 = no cooldown.
+# Hand-written items use MATERIAL:amount. /createkit <name> [cooldown] saves your inventory with full item
+# data (enchantments, names) into a "data" field instead.
+kits:
+  starter:
+    cooldown: -1
+    items:
+      - STONE_SWORD:1
+      - STONE_PICKAXE:1
+      - STONE_AXE:1
+      - BREAD:16

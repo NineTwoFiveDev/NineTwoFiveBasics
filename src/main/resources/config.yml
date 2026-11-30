@@ -1,5 +1,7 @@
-# NineTwoFiveBasics configuration.
+# NineTwoFiveBasics configuration. Most changes apply with /basics reload; module switches need a restart.
+
 # A module set to false registers no commands, listeners or tasks, so it costs nothing at runtime.
+# Economy commands (/balance, /pay, /baltop, /eco) are provided by NineTwoFiveBanking, not this plugin.
 modules:
   spawn: true
   homes: true
@@ -13,7 +15,7 @@ modules:
   kits: true
 
 storage:
-  # sqlite (file in the plugin folder) or mysql
+  # sqlite (data.db in this folder) or mysql. Every query runs off the main thread.
   type: sqlite
   mysql:
     host: localhost
@@ -22,5 +24,48 @@ storage:
     username: root
     password: ''
     pool-size: 4
-  # How often dirty player data is flushed in the background, in seconds.
-  autosave-seconds: 60
+
+teleport:
+  # Seconds to stand still before /home, /warp, /spawn, /back and /tpa teleports. 0 = instant.
+  # Players with basics.teleport.bypass-warmup always teleport instantly.
+  warmup-seconds: 3
+  cancel-on-move: true
+  cancel-on-damage: true
+
+spawn:
+  on-first-join: true
+  on-join: false
+  on-respawn: true
+  # Also send players to spawn when they have a bed or respawn anchor.
+  override-beds: false
+
+homes:
+  # Max homes. "default" applies to everyone; each other key is granted by basics.homes.limit.<key>.
+  # The highest limit a player has wins. basics.homes.unlimited removes the cap.
+  limits:
+    default: 2
+    vip: 5
+    mvp: 10
+
+warps:
+  # When true, each warp needs basics.warps.<name> (or basics.warps.*).
+  per-warp-permissions: false
+
+tpa:
+  timeout-seconds: 120
+
+chat:
+  # MiniMessage. Tags: <prefix> <suffix> (LuckPerms), <name>, <displayname>, <world>, <message>,
+  # and <papi:placeholder_name> when PlaceholderAPI is installed.
+  format: '<prefix><name><suffix><dark_gray> » <white><message>'
+
+moderation:
+  default-reason: 'No reason given'
+
+motd-on-join: true
+motd:
+  - '<gold>Welcome, <yellow><name></yellow>! <gray>There are <online> players online.'
+rules:
+  - '<gold>Server rules'
+  - '<gray>1. Be respectful.'
+  - '<gray>2. No griefing or cheating.'
