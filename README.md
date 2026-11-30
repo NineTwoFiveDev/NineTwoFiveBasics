@@ -10,10 +10,12 @@ come from NineTwoFiveBanking.
 ./gradlew build
 ```
 
-The plugin jar is `build/libs/NineTwoFiveBasics-<version>.jar`. Optional: LuckPerms (chat prefixes and suffixes),
+The plugin jar is `build/libs/NineTwoFiveBasics-<version>.jar`. Optional: NineTwoFivePermissions (chat prefixes and suffixes,
+per-group home and claim warp limits),
 PlaceholderAPI (`<papi:...>` tags in the chat format) and NineTwoFiveBanking (playtime money rewards).
 
-The NineTwoFiveBanking and ClaimMe APIs are copied as source under `src/bankingApi` and `src/claimmeApi`, because
+The NineTwoFiveBanking, NineTwoFivePermissions and ClaimMe APIs are copied as source under `src/bankingApi`,
+`src/permissionsApi` and `src/claimmeApi`, because
 those plugins are not on a Maven repository. They are compile-only and never shaded.
 
 ## Why it is lighter
@@ -39,7 +41,7 @@ those plugins are not on a Maven repository. They are compile-only and never sha
 | tpa | `/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, `/tpacancel` |
 | back | `/back` (last teleport, or death point with `basics.back.ondeath`) |
 | messaging | `/msg`, `/r`, `/ignore [player]`, `/socialspy` |
-| chat | Chat format with LuckPerms prefix/suffix and PlaceholderAPI; enforces mutes and ignores |
+| chat | Chat format with NineTwoFivePermissions prefix/suffix and PlaceholderAPI; enforces mutes and ignores |
 | admin | `/fly`, `/gamemode` (`/gmc` `/gms` `/gma` `/gmsp`), `/heal`, `/feed`, `/god`, `/speed`, `/tp`, `/tphere`, `/invsee`, `/enderchest`, `/hat`, `/workbench`, `/seen`, `/list`, `/broadcast`, `/motd`, `/rules` |
 | moderation | `/kick`, `/ban`, `/tempban`, `/unban`, `/mute [duration]`, `/tempmute`, `/unmute`, `/vanish` |
 | kits | `/kit [name] [player]`, `/createkit <name> [cooldown]`, `/delkit <name>` |

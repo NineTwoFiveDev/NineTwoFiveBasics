@@ -7,7 +7,7 @@ authors: [NineTwoFiveDev]
 load: POSTWORLD
 dependencies:
   server:
-    LuckPerms:
+    NineTwoFivePermissions:
       load: BEFORE
       required: false
     PlaceholderAPI:

@@ -18,18 +18,23 @@ java {
 
 /**
  * Public APIs of the user's own plugins, copied as source because they are not on a Maven repository:
- * NineTwoFiveBanking 1.0.0 (api module, commit 96f6eaf) and ClaimMe 1.1.0 (API version 2). The plugin compiles
+ * NineTwoFiveBanking 1.0.0 (api module, commit 96f6eaf), NineTwoFivePermissions 1.0.0 (api module, commit f540502)
+ * and ClaimMe 1.1.0 (API version 2). The plugin compiles
  * against these copies; the installed plugins provide the classes at runtime. They are never shaded.
  */
 val bankingApi: SourceSet = sourceSets.create("bankingApi")
 val claimMeApi: SourceSet = sourceSets.create("claimmeApi")
+val permissionsApi: SourceSet = sourceSets.create("permissionsApi")
 
 dependencies {
     "bankingApiCompileOnly"("io.papermc.paper:paper-api:$minecraftVersion-R0.1-SNAPSHOT")
     "bankingApiCompileOnly"("org.jetbrains:annotations:26.0.2")
     "claimmeApiCompileOnly"("io.papermc.paper:paper-api:$minecraftVersion-R0.1-SNAPSHOT")
     "claimmeApiCompileOnly"("org.jetbrains:annotations:26.0.2")
+    "permissionsApiCompileOnly"("io.papermc.paper:paper-api:$minecraftVersion-R0.1-SNAPSHOT")
+    "permissionsApiCompileOnly"("org.jetbrains:annotations:26.0.2")
     compileOnly(bankingApi.output)
+    compileOnly(permissionsApi.output)
     compileOnly(claimMeApi.output)
     testImplementation(bankingApi.output)
 
@@ -39,7 +44,6 @@ dependencies {
 
     // Soft dependencies.
     compileOnly("me.clip:placeholderapi:2.11.6")
-    compileOnly("net.luckperms:api:5.4")
 
     // Shaded and relocated. The SQLite and MySQL JDBC drivers ship with Paper.
     implementation("com.zaxxer:HikariCP:6.3.0") {
